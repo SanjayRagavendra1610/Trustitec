@@ -1,0 +1,154 @@
+body.trustitec-duotone {
+  --trustitec-main: #0e141b;
+  --trustitec-second: #101821;
+  --trustitec-border: #27303b;
+  --theme-color1: #ffffff;
+  --theme-color1-rgb: 255, 255, 255;
+  --theme-color2: var(--trustitec-main);
+  --theme-color2-rgb: 14, 20, 27;
+  --theme-color3: var(--trustitec-second);
+  --theme-color3-rgb: 16, 24, 33;
+  --theme-color-black: var(--trustitec-main);
+  --theme-color-black-rgb: 14, 20, 27;
+  --body-bg: var(--trustitec-main);
+  --border-color1-rgba: var(--trustitec-border);
+  --border-color2-rgba: var(--trustitec-border);
+  --gradient-1: linear-gradient(90deg, var(--trustitec-border) 0%, #ffffff 100%);
+  background-color: var(--trustitec-main);
+}
+
+body.trustitec-duotone .main-header .logo img,
+body.trustitec-duotone .sticky-header .logo img,
+body.trustitec-duotone .mobile-menu .nav-logo img {
+  height: 52px;
+  max-height: 52px;
+  width: 140px;
+  object-fit: contain;
+}
+
+body.trustitec-duotone .header-1 .header-left {
+  gap: 70px;
+}
+
+body.trustitec-duotone .header-1 .logo {
+  display: flex;
+  align-items: center;
+  margin-left: 0;
+}
+
+@media (max-width: 1023.98px) {
+  body.trustitec-duotone .header-1 .header-left {
+    gap: 0;
+  }
+
+  body.trustitec-duotone .main-header .logo img,
+  body.trustitec-duotone .sticky-header .logo img,
+  body.trustitec-duotone .mobile-menu .nav-logo img {
+    max-height: 42px;
+    max-width: 130px;
+  }
+}
+
+body.trustitec-duotone .title-shadow,
+body.trustitec-duotone .title-shadow-2,
+body.trustitec-duotone .title-shadow-2 span {
+  color: transparent;
+  -webkit-text-stroke: 2px #ffffff;
+}
+
+body.trustitec-duotone #home {
+  background-color: var(--trustitec-main);
+  background-image:
+    linear-gradient(115deg, rgba(14, 20, 27, 0.94) 0%, rgba(16, 24, 33, 0.8) 62%, rgba(39, 48, 59, 0.55) 100%),
+    url("../images/home-2/hero/hero-bg.png");
+  background-position: center;
+  background-size: cover;
+}
+
+body.trustitec-duotone #home .hero-image {
+  margin-top: 20px;
+}
+
+@media (max-width: 767.98px) {
+  body.trustitec-duotone #home .hero-image {
+    margin-top: 40px;
+  }
+}
+
+body.trustitec-duotone #home .hero-image > img {
+  background-color: var(--trustitec-border);
+  filter: grayscale(1) contrast(1.08);
+  height: clamp(280px, 42vw, 540px);
+  mix-blend-mode: multiply;
+  object-fit: cover;
+  object-position: center 35%;
+  width: 100%;
+}
+
+body.trustitec-duotone .feature-section-2,
+body.trustitec-duotone #services,
+body.trustitec-duotone .work-wrapper,
+body.trustitec-duotone .pricing-wrapper,
+body.trustitec-duotone #testimonials {
+  background-color: var(--trustitec-second) !important;
+}
+
+body.trustitec-duotone #about,
+body.trustitec-duotone #portfolio,
+body.trustitec-duotone #why-us,
+body.trustitec-duotone .feature-ai-section,
+body.trustitec-duotone .news-wrapper {
+  background-color: var(--trustitec-main) !important;
+}
+
+body.trustitec-duotone #services .service-block-two {
+  border-color: var(--trustitec-border);
+}
+
+body.trustitec-duotone #services .service-block-two::before {
+  background: var(--trustitec-second);
+}
+
+body.trustitec-duotone #portfolio .case-block-two .image {
+  background-color: var(--trustitec-border);
+}
+
+body.trustitec-duotone #portfolio .inner-content .row {
+  justify-content: center;
+}
+
+body.trustitec-duotone #portfolio .case-block-two .image img {
+  filter: grayscale(1) contrast(1.08);
+  mix-blend-mode: multiply;
+}
+
+body.trustitec-duotone #testimonials .testimonial-block-two {
+  background-color: var(--trustitec-main);
+  border-color: var(--trustitec-border);
+}
+
+body.trustitec-duotone #testimonials .testimonial-block-two:hover {
+  background: var(--trustitec-second);
+}
+
+body.trustitec-duotone #why-us .why-choose-us-content-2 ul li:hover {
+  background: var(--trustitec-second);
+  border-color: var(--trustitec-border);
+}
+
+body.trustitec-duotone .footer-section-2 {
+  border-top: 1px solid var(--trustitec-border);
+}
+
+body.trustitec-duotone .footer-section-2 .footer-logo {
+  display: inline-flex;
+  align-items: center;
+  width: 140px;
+  height: 40px;
+}
+
+body.trustitec-duotone .footer-section-2 .footer-logo img {
+  width: 140px;
+  height: 40px;
+  object-fit: contain;
+}

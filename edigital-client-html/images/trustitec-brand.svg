@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 110">
+  <g fill="none" stroke="#fff" stroke-width="4">
+    <circle cx="55" cy="55" r="43"/>
+    <ellipse cx="55" cy="55" rx="20" ry="43"/>
+    <path d="M14 55h82M22 35h66M22 75h66"/>
+  </g>
+  <text x="112" y="61" fill="#fff" font-family="Arial, sans-serif" font-size="42" font-weight="700">TrustITec</text>
+  <text x="114" y="88" fill="#fff" font-family="Arial, sans-serif" font-size="14" letter-spacing="2">GLOBAL IT SOLUTIONS</text>
+</svg>
