@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 72" fill="none">
+  <text x="64" y="40" fill="#111827" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="34" letter-spacing="-1">aws</text>
+  <path d="M56 49C82 60 116 60 144 48" stroke="#FF9900" stroke-width="4" stroke-linecap="round"/>
+  <path d="M137 45L147 47L143.5 56" stroke="#FF9900" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

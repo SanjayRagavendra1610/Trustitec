@@ -626,52 +626,232 @@
 
 	// 20. panel pin section //
 	document.addEventListener("DOMContentLoaded", function () {
-	if (document.querySelector(".tp-panel-pin")) { // শুধু এই এলিমেন্ট থাকলে
-		let prw = gsap.matchMedia();
+		// Inner Page-Title Pinned Fly-Through Scroll Zoom & Interactive Depth (All 16 Inner Pages)
+		const pageTitleSection = document.querySelector("section.page-title");
+		if (pageTitleSection && typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined") {
+			gsap.registerPlugin(ScrollTrigger);
 
-		prw.add("(min-width: 992px)", () => {
-			let tl = gsap.timeline();
-			let panels = document.querySelectorAll('.tp-panel-pin');
-			let valueEl = document.querySelector(".step-btn .value");
+			const titleOuter = pageTitleSection.querySelector(".title-outer");
+			const titleEl = pageTitleSection.querySelector(".title");
+			const breadcrumbEl = pageTitleSection.querySelector(".page-breadcrumb");
 
-			if (!valueEl) return; // value element না থাকলে stop করো
+			if (!pageTitleSection.querySelector(".tt-pt-bg")) {
+				const bgLayer = document.createElement("div");
+				bgLayer.className = "tt-pt-bg";
 
-			valueEl.textContent = '';
-			let total = panels.length;
+				const spotlightLayer = document.createElement("div");
+				spotlightLayer.className = "tt-pt-spotlight";
 
-			ScrollTrigger.create({
-				trigger: panels[0],
-				pin: true,
-				start: 'top 10%',
-				end: 'bottom 70%',
-				pinSpacing: false,
-				markers: false
-			});
+				const gridLayer = document.createElement("div");
+				gridLayer.className = "tt-pt-grid";
 
-			for (let i = 0; i < panels.length; i++) {
-				let panel = panels[i];
+				const frameLayer = document.createElement("div");
+				frameLayer.className = "tt-pt-frame";
 
-				tl.to(panel, {
-					scrollTrigger: {
-						trigger: panel,
-						pin: panel,
-						scrub: 1,
-						start: 'top 10%',
-						end: 'bottom 70%',
-						endTrigger: '.tp-panel-pin-area',
-						pinSpacing: false,
-						markers: false,
-						onEnter: () => {
-							valueEl.textContent = `${i}/${total - 1}`;
-						},
-						onEnterBack: () => {
-							valueEl.textContent = `${i}/${total - 1}`;
-						}
+				const ringLayer = document.createElement("div");
+				ringLayer.className = "tt-pt-ring";
+
+				const ringInner = document.createElement("div");
+				ringInner.className = "tt-pt-ring-inner";
+
+				const watermarkLayer = document.createElement("div");
+				watermarkLayer.className = "tt-pt-watermark";
+				watermarkLayer.setAttribute("aria-hidden", "true");
+				watermarkLayer.textContent = titleEl ? titleEl.textContent.trim() : "TrustITec";
+
+				const scrollCue = document.createElement("div");
+				scrollCue.className = "tt-pt-scroll-cue";
+				scrollCue.setAttribute("aria-hidden", "true");
+				scrollCue.innerHTML = "<span>Scroll to explore</span><i></i>";
+
+				pageTitleSection.prepend(watermarkLayer);
+				pageTitleSection.prepend(ringInner);
+				pageTitleSection.prepend(ringLayer);
+				pageTitleSection.prepend(frameLayer);
+				pageTitleSection.prepend(gridLayer);
+				pageTitleSection.prepend(spotlightLayer);
+				pageTitleSection.prepend(bgLayer);
+				pageTitleSection.appendChild(scrollCue);
+
+				if (titleOuter && titleEl && !titleOuter.querySelector(".tt-pt-eyebrow")) {
+					const eyebrow = document.createElement("div");
+					eyebrow.className = "tt-pt-eyebrow";
+					eyebrow.textContent = "TrustITec Global IT Solutions";
+					titleOuter.insertBefore(eyebrow, titleEl);
+				}
+
+				// SplitText 3D character cascade on page load
+				let charTargets = null;
+				if (titleEl && typeof SplitText !== "undefined") {
+					try {
+						const splitTitle = new SplitText(titleEl, {
+							type: "words,chars",
+							wordsClass: "tt-pt-word"
+						});
+						charTargets = splitTitle.chars;
+					} catch (e) {
+						charTargets = null;
 					}
+				}
+
+				const introTl = gsap.timeline({ defaults: { ease: "power3.out" } });
+				introTl
+					.fromTo(bgLayer, { opacity: 0.35 }, { opacity: 1, duration: 0.9 }, 0)
+					.fromTo(frameLayer, { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.95 }, 0.05)
+					.fromTo([ringLayer, ringInner], { opacity: 0 }, { opacity: 1, duration: 1.0 }, 0.08)
+					.fromTo(watermarkLayer, { opacity: 0 }, { opacity: 1, duration: 1.0 }, 0.12);
+
+				const eyebrowEl = titleOuter ? titleOuter.querySelector(".tt-pt-eyebrow") : null;
+				if (eyebrowEl) {
+					introTl.fromTo(eyebrowEl, { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6 }, 0.08);
+				}
+				if (charTargets && charTargets.length) {
+					introTl.fromTo(
+						charTargets,
+						{ y: 42, rotateX: -40, opacity: 0 },
+						{ y: 0, rotateX: 0, opacity: 1, duration: 0.72, stagger: 0.022, ease: "back.out(1.4)" },
+						0.12
+					);
+				} else if (titleEl) {
+					introTl.fromTo(titleEl, { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.75 }, 0.12);
+				}
+				if (breadcrumbEl) {
+					introTl.fromTo(breadcrumbEl, { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6 }, 0.32);
+				}
+				introTl.fromTo(scrollCue, { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6 }, 0.45);
+
+				// Subtle live mouse-follow spotlight parallax before scrolling
+				const moveSpotX = gsap.quickTo(spotlightLayer, "x", { duration: 0.65, ease: "power3.out" });
+				const moveSpotY = gsap.quickTo(spotlightLayer, "y", { duration: 0.65, ease: "power3.out" });
+				const moveGridX = gsap.quickTo(gridLayer, "x", { duration: 0.8, ease: "power3.out" });
+				const moveGridY = gsap.quickTo(gridLayer, "y", { duration: 0.8, ease: "power3.out" });
+
+				pageTitleSection.addEventListener("mousemove", function (e) {
+					const rect = pageTitleSection.getBoundingClientRect();
+					const nx = (e.clientX - rect.left) / rect.width - 0.5;
+					const ny = (e.clientY - rect.top) / rect.height - 0.5;
+					moveSpotX(nx * 140);
+					moveSpotY(ny * 90);
+					moveGridX(nx * -24);
+					moveGridY(ny * -16);
+				});
+
+				// Responsive GSAP MatchMedia: Pinned Fly-Through Zoom on Desktop, Smooth Zoom on Mobile
+				const ptMM = gsap.matchMedia();
+
+				ptMM.add("(min-width: 992px)", () => {
+					const scrollTl = gsap.timeline({
+						scrollTrigger: {
+							trigger: pageTitleSection,
+							start: "top top",
+							end: "+=55%",
+							pin: true,
+							pinSpacing: true,
+							scrub: 0.85,
+							anticipatePin: 1,
+							invalidateOnRefresh: true
+						}
+					});
+
+					scrollTl
+						.fromTo(bgLayer, { scale: 1.02 }, { scale: 1.32, ease: "power1.inOut", immediateRender: false }, 0)
+						.fromTo(gridLayer, { scale: 1, opacity: 1 }, { scale: 1.45, opacity: 0.1, ease: "none", immediateRender: false }, 0)
+						.fromTo(frameLayer, { scale: 1, opacity: 1 }, { scale: 1.42, opacity: 0, ease: "power1.in", immediateRender: false }, 0)
+						.fromTo(ringLayer, { scale: 1, rotation: 0, opacity: 1 }, { scale: 2.05, rotation: 48, opacity: 0, ease: "none", immediateRender: false }, 0)
+						.fromTo(ringInner, { scale: 1, rotation: 0, opacity: 1 }, { scale: 1.85, rotation: -60, opacity: 0, ease: "none", immediateRender: false }, 0)
+						.fromTo(watermarkLayer, { scale: 1, opacity: 1 }, { scale: 1.9, opacity: 0, ease: "none", immediateRender: false }, 0)
+						.fromTo(
+							titleOuter,
+							{ scale: 1, opacity: 1, filter: "blur(0px)" },
+							{ scale: 2.45, opacity: 0, filter: "blur(6px)", ease: "power2.in", immediateRender: false },
+							0
+						)
+						.fromTo(scrollCue, { opacity: 1, y: 0 }, { opacity: 0, y: 20, ease: "none", immediateRender: false }, 0);
+				});
+
+				ptMM.add("(max-width: 991.98px)", () => {
+					const mobileTl = gsap.timeline({
+						scrollTrigger: {
+							trigger: pageTitleSection,
+							start: "top top",
+							end: "bottom top",
+							scrub: 0.6,
+							invalidateOnRefresh: true
+						}
+					});
+
+					mobileTl
+						.fromTo(bgLayer, { scale: 1 }, { scale: 1.24, ease: "none", immediateRender: false }, 0)
+						.fromTo(frameLayer, { scale: 1, opacity: 1 }, { scale: 1.22, opacity: 0, ease: "none", immediateRender: false }, 0)
+						.fromTo(titleOuter, { scale: 1, opacity: 1 }, { scale: 1.38, opacity: 0.08, ease: "none", immediateRender: false }, 0);
 				});
 			}
-		});
-	}
+		}
+
+		if (document.querySelector(".tp-panel-pin")) {
+			let prw = gsap.matchMedia();
+
+			prw.add("(min-width: 992px)", () => {
+				const stepPin = document.querySelector(".step-btn-inner.tp-panel-pin");
+				const cards = Array.from(document.querySelectorAll(".work-block-two.tp-panel-pin"));
+				const valueEl = document.querySelector(".step-btn .value");
+
+				if (!cards.length) return;
+
+				const totalCards = cards.length;
+				const lastCard = cards[totalCards - 1];
+				if (valueEl) {
+					valueEl.textContent = `1/${totalCards}`;
+				}
+
+				if (stepPin) {
+					ScrollTrigger.create({
+						trigger: stepPin,
+						pin: stepPin,
+						start: "top 14%",
+						endTrigger: lastCard,
+						end: "top 14%",
+						pinSpacing: false,
+						invalidateOnRefresh: true,
+						markers: false
+					});
+				}
+
+				cards.forEach((card, idx) => {
+					card.style.position = "relative";
+					card.style.zIndex = String(idx + 1);
+
+					if (idx < totalCards - 1) {
+						ScrollTrigger.create({
+							trigger: card,
+							pin: card,
+							start: "top 14%",
+							endTrigger: lastCard,
+							end: "top 14%",
+							pinSpacing: false,
+							invalidateOnRefresh: true,
+							markers: false
+						});
+					}
+
+					if (valueEl) {
+						ScrollTrigger.create({
+							trigger: card,
+							start: "top 45%",
+							end: "bottom 45%",
+							onEnter: () => {
+								valueEl.textContent = `${idx + 1}/${totalCards}`;
+							},
+							onEnterBack: () => {
+								valueEl.textContent = `${idx + 1}/${totalCards}`;
+							}
+						});
+					}
+				});
+
+				ScrollTrigger.refresh();
+			});
+		}
 	});
 
 	document.addEventListener("DOMContentLoaded", function () {

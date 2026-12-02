@@ -20,20 +20,33 @@ body.trustitec-duotone {
 body.trustitec-duotone .main-header .logo img,
 body.trustitec-duotone .sticky-header .logo img,
 body.trustitec-duotone .mobile-menu .nav-logo img {
-  height: 52px;
-  max-height: 52px;
-  width: 140px;
+  height: 70px;
+  max-height: 70px;
+  width: auto;
+  max-width: 210px;
   object-fit: contain;
+  image-rendering: -webkit-optimize-contrast;
+}
+
+body.trustitec-duotone .sticky-header .logo {
+  padding: 6px 0;
+}
+
+body.trustitec-duotone .sticky-header .logo img {
+  height: 56px;
+  max-height: 56px;
+  max-width: 175px;
 }
 
 body.trustitec-duotone .header-1 .header-left {
-  gap: 70px;
+  gap: 56px;
 }
 
 body.trustitec-duotone .header-1 .logo {
   display: flex;
   align-items: center;
   margin-left: 0;
+  padding: 4px 0;
 }
 
 @media (max-width: 1023.98px) {
@@ -44,8 +57,10 @@ body.trustitec-duotone .header-1 .logo {
   body.trustitec-duotone .main-header .logo img,
   body.trustitec-duotone .sticky-header .logo img,
   body.trustitec-duotone .mobile-menu .nav-logo img {
-    max-height: 42px;
-    max-width: 130px;
+    height: 52px;
+    max-height: 52px;
+    width: auto;
+    max-width: 165px;
   }
 }
 
@@ -118,8 +133,26 @@ body.trustitec-duotone #portfolio .inner-content .row {
 }
 
 body.trustitec-duotone #portfolio .case-block-two .image img {
-  filter: grayscale(1) contrast(1.08);
-  mix-blend-mode: multiply;
+  filter: contrast(1.04) saturate(0.85);
+  mix-blend-mode: normal;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+body.trustitec-duotone .feature-ai-section .feature-block-card .image img {
+  width: 100%;
+  height: 100%;
+  max-height: 440px;
+  object-fit: cover;
+  border-radius: 20px;
+}
+
+body.trustitec-duotone .about-info-2 .client-image img,
+body.trustitec-duotone #testimonials .testimonial-block-two .clints-info .image img {
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 50%;
 }
 
 body.trustitec-duotone #testimonials .testimonial-block-two {
@@ -138,17 +171,1982 @@ body.trustitec-duotone #why-us .why-choose-us-content-2 ul li:hover {
 
 body.trustitec-duotone .footer-section-2 {
   border-top: 1px solid var(--trustitec-border);
+  margin-top: 0;
+  padding-top: 32px;
+  padding-bottom: 20px;
+}
+
+body.trustitec-duotone .footer-section-2 .footer-area-2 {
+  border-radius: 28px;
+}
+
+body.trustitec-duotone .footer-section-2 .footer-widget-wrapper-2 {
+  padding: 36px 0 28px;
+}
+
+body.trustitec-duotone .footer-section-2 .footer-widget-items-2 {
+  margin-top: 0;
+}
+
+body.trustitec-duotone .footer-section-2 .footer-widget-items-2 .widget-head {
+  margin-bottom: 14px !important;
+}
+
+body.trustitec-duotone .footer-section-2 .footer-widget-items-2 .widget-title {
+  margin-bottom: 14px !important;
+  font-size: 16px !important;
+  color: #ffffff;
 }
 
 body.trustitec-duotone .footer-section-2 .footer-logo {
   display: inline-flex;
   align-items: center;
-  width: 140px;
-  height: 40px;
+  width: auto;
+  height: 82px;
 }
 
 body.trustitec-duotone .footer-section-2 .footer-logo img {
-  width: 140px;
-  height: 40px;
+  width: auto;
+  height: 82px;
+  max-width: 240px;
+  object-fit: contain;
+  image-rendering: -webkit-optimize-contrast;
+}
+
+body.trustitec-duotone .footer-section-2 .footer-content p {
+  font-size: 13.5px;
+  line-height: 1.55;
+  margin-bottom: 6px;
+  max-width: 310px;
+  opacity: 0.72;
+}
+
+body.trustitec-duotone .footer-section-2 .footer-content p.fw-semibold {
+  opacity: 1;
+  color: #ffffff;
+}
+
+body.trustitec-duotone .footer-section-2 .footer-content .bb-bottom {
+  padding-bottom: 14px !important;
+  margin-bottom: 14px;
+}
+
+body.trustitec-duotone .footer-section-2 .footer-content .social-icon {
+  margin-top: 0;
+  gap: 16px;
+}
+
+body.trustitec-duotone .footer-section-2 .footer-widget-items-2 .user-links li {
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+
+body.trustitec-duotone .footer-section-2 .footer-widget-items-2 .user-links li:not(:last-child) {
+  margin-bottom: 6px;
+}
+
+body.trustitec-duotone .footer-section-2 .footer-widget-items-2 .footer-contact li {
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+
+body.trustitec-duotone .footer-section-2 .footer-widget-items-2 .footer-contact li:not(:last-child) {
+  margin-bottom: 7px;
+}
+
+body.trustitec-duotone .footer-section-2 .footer-contact-link {
+  color: #ffffff !important;
+  font-size: 14px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  padding-bottom: 3px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+  transition: opacity 0.25s ease, border-color 0.25s ease;
+}
+
+body.trustitec-duotone .footer-section-2 .footer-contact-link:hover {
+  color: #ffffff !important;
+  border-color: #ffffff;
+  opacity: 0.9;
+}
+
+body.trustitec-duotone .footer-section-2 .footer-contact-link .arrow-icon {
+  color: #ffffff !important;
+}
+
+body.trustitec-duotone .footer-section-2 .footer-bottom-text-2 {
+  font-size: 13px;
+  padding: 16px 0 6px;
+  margin-bottom: 0;
+}
+
+body.trustitec-duotone .tt-legal-links {
+  padding-bottom: 14px;
+}
+
+/* Home hero alignment & clean typography */
+body.trustitec-duotone #home .hero-content .hero-title {
+  font-size: clamp(28px, 5.6vw, 84px);
+  line-height: 1.12;
+  letter-spacing: -1.5px;
+}
+
+body.trustitec-duotone .tt-hero-intro {
+  max-width: 820px;
+  margin: 22px auto 36px;
+  text-align: center;
+}
+
+body.trustitec-duotone .tt-hero-intro .tt-btn-group {
+  justify-content: center;
+}
+
+body.trustitec-duotone .section-title.text-left .sub-title {
+  justify-content: flex-start;
+}
+
+body.trustitec-duotone .feature-section-2 .feature-card-items {
+  height: 100%;
+}
+
+body.trustitec-duotone .lets-talk-section .lets-talk-area {
+  padding-bottom: 120px !important;
+}
+
+body.trustitec-duotone .lets-talk-section .lets-talk-area .theme-btn-main .theme-btn,
+body.trustitec-duotone .lets-talk-section .lets-talk-area .theme-btn-main .theme-btn-arrow-left,
+body.trustitec-duotone .lets-talk-section .lets-talk-area .theme-btn-main .theme-btn-arrow-right {
+  background-color: var(--trustitec-main);
+  color: #ffffff;
+}
+
+body.trustitec-duotone .lets-talk-section .lets-talk-area .theme-btn-main:hover .theme-btn,
+body.trustitec-duotone .lets-talk-section .lets-talk-area .theme-btn-main:hover .theme-btn-arrow-left,
+body.trustitec-duotone .lets-talk-section .lets-talk-area .theme-btn-main:hover .theme-btn-arrow-right {
+  background-color: var(--trustitec-second);
+  color: #ffffff;
+}
+
+/* Navigation responsiveness & dropdown polish for full menu */
+@media (max-width: 1599.98px) and (min-width: 1024px) {
+  body.trustitec-duotone .header-1 .header-left {
+    gap: 32px;
+  }
+
+  body.trustitec-duotone .main-menu .navigation > li {
+    margin-right: 22px;
+  }
+
+  body.trustitec-duotone .sticky-header .main-menu .navigation > li {
+    margin-left: 24px;
+  }
+}
+
+@media (max-width: 1359.98px) and (min-width: 1024px) {
+  body.trustitec-duotone .header-1 .header-left {
+    gap: 20px;
+  }
+
+  body.trustitec-duotone .main-menu .navigation > li {
+    margin-right: 16px;
+  }
+
+  body.trustitec-duotone .main-menu .navigation > li > a {
+    font-size: 14px;
+  }
+
+  body.trustitec-duotone .header-1 .ui-btn-outer .ui-btn-search .header-btn {
+    padding: 0 18px;
+    font-size: 13px;
+  }
+}
+
+body.trustitec-duotone .main-menu .navigation > li > ul {
+  background-color: var(--trustitec-second);
+  border: 1px solid var(--trustitec-border);
+  border-radius: 12px;
+  padding: 8px 0;
+  width: 270px;
+}
+
+body.trustitec-duotone .main-menu .navigation > li > ul > li {
+  border-bottom: 1px solid var(--trustitec-border);
+}
+
+body.trustitec-duotone .main-menu .navigation > li > ul > li > a {
+  font-size: 14px;
+  margin: 0 20px;
+  padding: 9px 0;
+  line-height: 22px;
+}
+
+/* Content containers matching existing duotone palette */
+body.trustitec-duotone .tt-hero-subtitle {
+  color: rgba(255, 255, 255, 0.94);
+  font-size: clamp(18px, 2vw, 24px);
+  font-weight: 500;
+  line-height: 1.4;
+  margin-bottom: 14px;
+}
+
+body.trustitec-duotone .tt-hero-desc {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 16px;
+  line-height: 1.72;
+  margin-bottom: 26px;
+}
+
+body.trustitec-duotone .tt-btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+
+body.trustitec-duotone .tt-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 28px;
+  border-radius: 999px;
+  border: 1px solid var(--trustitec-border);
+  background: transparent;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+body.trustitec-duotone .tt-btn-outline:hover {
+  background: #ffffff;
+  color: var(--trustitec-main);
+  border-color: #ffffff;
+}
+
+body.trustitec-duotone .tt-section-main {
+  background-color: var(--trustitec-main);
+}
+
+body.trustitec-duotone .tt-section-alt {
+  background-color: var(--trustitec-second);
+}
+
+body.trustitec-duotone .tt-card {
+  background-color: var(--trustitec-second);
+  border: 1px solid var(--trustitec-border);
+  border-radius: 20px;
+  padding: 32px;
+  height: 100%;
+  transition: border-color 0.3s ease, transform 0.3s ease;
+}
+
+body.trustitec-duotone .tt-section-alt .tt-card {
+  background-color: var(--trustitec-main);
+}
+
+body.trustitec-duotone .tt-card:hover {
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+body.trustitec-duotone .tt-card .tt-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 42px;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--trustitec-border);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  margin-bottom: 16px;
+}
+
+body.trustitec-duotone .tt-card h3,
+body.trustitec-duotone .tt-card h4 {
+  color: #ffffff;
+  margin-bottom: 12px;
+}
+
+body.trustitec-duotone .tt-card p {
+  color: rgba(255, 255, 255, 0.78);
+  line-height: 1.7;
+}
+
+body.trustitec-duotone .tt-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+body.trustitec-duotone .tt-list li {
+  position: relative;
+  padding-left: 26px;
+  margin-bottom: 10px;
+  color: rgba(255, 255, 255, 0.84);
+  line-height: 1.65;
+}
+
+body.trustitec-duotone .tt-list li:last-child {
+  margin-bottom: 0;
+}
+
+body.trustitec-duotone .tt-list li i {
+  position: absolute;
+  left: 0;
+  top: 5px;
+  font-size: 13px;
+  color: #ffffff;
+}
+
+body.trustitec-duotone .tt-promise-box {
+  background-color: var(--trustitec-main);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 24px;
+  padding: 44px 40px;
+  text-align: center;
+}
+
+body.trustitec-duotone .tt-section-main .tt-promise-box {
+  background-color: var(--trustitec-second);
+}
+
+body.trustitec-duotone .tt-promise-box h3 {
+  color: #ffffff;
+  margin-bottom: 16px;
+}
+
+body.trustitec-duotone .tt-promise-box p {
+  color: rgba(255, 255, 255, 0.85);
+  max-width: 880px;
+  margin: 0 auto;
+  font-size: 17px;
+  line-height: 1.75;
+}
+
+body.trustitec-duotone .tt-workflow-box {
+  margin-top: 22px;
+  padding: 18px 22px;
+  border-radius: 14px;
+  border: 1px solid var(--trustitec-border);
+  background-color: rgba(255, 255, 255, 0.03);
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+body.trustitec-duotone .tt-workflow-box strong {
+  color: #ffffff;
+}
+
+body.trustitec-duotone .tt-note-box {
+  margin-top: 18px;
+  padding: 14px 18px;
+  border-left: 3px solid rgba(255, 255, 255, 0.5);
+  background-color: rgba(255, 255, 255, 0.03);
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 14px;
+  line-height: 1.65;
+  border-radius: 0 10px 10px 0;
+}
+
+body.trustitec-duotone .tt-pill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+body.trustitec-duotone .tt-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--trustitec-border);
+  background-color: var(--trustitec-second);
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 14px;
+  transition: all 0.25s ease;
+}
+
+body.trustitec-duotone .tt-pill:hover,
+body.trustitec-duotone .tt-pill.active {
+  background-color: #ffffff;
+  color: var(--trustitec-main);
+  border-color: #ffffff;
+}
+
+body.trustitec-duotone .tt-badge {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--trustitec-border);
+  background-color: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+body.trustitec-duotone .tt-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--trustitec-border);
+  border-radius: 16px;
+}
+
+body.trustitec-duotone .tt-table {
+  width: 100%;
+  border-collapse: collapse;
+  color: rgba(255, 255, 255, 0.86);
+  background-color: var(--trustitec-main);
+}
+
+body.trustitec-duotone .tt-table th,
+body.trustitec-duotone .tt-table td {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--trustitec-border);
+  text-align: left;
+  vertical-align: top;
+}
+
+body.trustitec-duotone .tt-table thead th {
+  background-color: var(--trustitec-second);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+body.trustitec-duotone .tt-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+body.trustitec-duotone .tt-form .form-label {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+body.trustitec-duotone .tt-form .form-control,
+body.trustitec-duotone .tt-form .form-select {
+  background-color: var(--trustitec-main);
+  border: 1px solid var(--trustitec-border);
+  color: #ffffff;
+  border-radius: 12px;
+  padding: 13px 16px;
+  min-height: 50px;
+}
+
+body.trustitec-duotone .tt-form .form-control::placeholder {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+body.trustitec-duotone .tt-form .form-control:focus,
+body.trustitec-duotone .tt-form .form-select:focus {
+  background-color: var(--trustitec-main);
+  border-color: #ffffff;
+  color: #ffffff;
+  box-shadow: none;
+}
+
+body.trustitec-duotone .tt-form .form-select option {
+  background-color: var(--trustitec-main);
+  color: #ffffff;
+}
+
+body.trustitec-duotone .tt-form .form-check-label {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+body.trustitec-duotone .accordion-box .block {
+  border-color: var(--trustitec-border);
+  background: var(--trustitec-main);
+}
+
+body.trustitec-duotone .accordion-box .block.active-block {
+  background: var(--trustitec-second);
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+body.trustitec-duotone .tt-legal-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 18px;
+  margin-top: 12px;
+  font-size: 13px;
+}
+
+body.trustitec-duotone .tt-legal-links a {
+  color: rgba(255, 255, 255, 0.65);
+  transition: color 0.25s ease;
+}
+
+body.trustitec-duotone .tt-legal-links a:hover {
+  color: #ffffff;
+}
+
+body.trustitec-duotone .tt-anchor-target {
+  scroll-margin-top: 100px;
+}
+
+body.trustitec-duotone .tt-form-feedback {
+  display: none;
+  margin-top: 18px;
+  padding: 16px 20px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background-color: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
+  font-size: 15px;
+}
+
+@media (max-width: 767.98px) {
+  body.trustitec-duotone .tt-promise-box {
+    padding: 30px 22px;
+  }
+
+  body.trustitec-duotone .tt-card {
+    padding: 24px;
+  }
+}
+
+/* About Us card logo visibility & Milestones section polish */
+body.trustitec-duotone .about-section-2 .about-info .info-img {
+  background-color: var(--trustitec-main);
+  border-radius: 12px;
+  padding: 10px 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 10px;
+}
+
+body.trustitec-duotone .about-section-2 .about-info .info-img img {
+  height: 54px;
+  width: auto;
+  max-width: 168px;
+  object-fit: contain;
+  image-rendering: -webkit-optimize-contrast;
+}
+
+body.trustitec-duotone .work-two {
+  position: relative;
+  z-index: 2;
+  overflow: visible;
+}
+
+body.trustitec-duotone #why-us {
+  position: relative;
+  z-index: 3;
+  overflow: hidden;
+}
+
+body.trustitec-duotone #why-us .choose-us-image-items2 .thumb1 img {
+  width: 100%;
+  max-height: 480px;
+  object-fit: cover;
+}
+
+body.trustitec-duotone #why-us .choose-us-image-items2 .choose-circle-box {
+  bottom: -40px;
+  right: 24px;
+}
+
+body.trustitec-duotone #why-us .choose-us-image-items2 .choose-circle-box .vec-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #0e141b;
+}
+
+body.trustitec-duotone #why-us .choose-us-image-items2 .choose-circle-box .vec-icon img {
+  width: 68px;
+  height: 68px;
   object-fit: contain;
 }
+
+body.trustitec-duotone #why-us .choose-us-image-items2 .vec-line img {
+  filter: grayscale(1) brightness(1.6);
+  opacity: 0.35;
+}
+
+body.trustitec-duotone .work-two .step-btn-inner {
+  margin-top: 24px;
+}
+
+body.trustitec-duotone .work-two .step-btn {
+  width: 310px;
+  height: 310px;
+  border: 10px solid #ffffff;
+  background-color: var(--trustitec-main);
+}
+
+@media (max-width: 1199.98px) {
+  body.trustitec-duotone .work-two .step-btn {
+    width: 260px;
+    height: 260px;
+    border-width: 8px;
+  }
+}
+
+body.trustitec-duotone .work-two .work-block-two {
+  background: var(--trustitec-main);
+  border: 1px solid var(--trustitec-border);
+  border-radius: 28px;
+  padding: 36px 42px 34px;
+  margin-top: 24px;
+  min-height: 320px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+}
+
+body.trustitec-duotone .work-two .work-block-two:first-child {
+  margin-top: 0;
+}
+
+body.trustitec-duotone .work-two .work-block-two:hover {
+  background: var(--trustitec-second);
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+body.trustitec-duotone .work-two .work-block-two .head {
+  align-items: center;
+}
+
+body.trustitec-duotone .work-two .work-block-two .num {
+  font-size: 92px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.05) 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+body.trustitec-duotone .work-two .work-block-two .content {
+  padding-top: 24px;
+}
+
+body.trustitec-duotone .tt-milestone-badge {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  background-color: var(--trustitec-second);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  color: #ffffff;
+}
+
+body.trustitec-duotone .tt-milestone-badge i {
+  font-size: 22px;
+  color: #ffffff;
+}
+
+body.trustitec-duotone .tt-milestone-badge span {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: #ffffff;
+}
+
+/* Cinematic Pinned Fly-Through Scroll-Zoom Page-Title Banner (All 16 Inner Pages) */
+body.trustitec-duotone section.page-title {
+  position: relative;
+  overflow: hidden;
+  min-height: 76vh;
+  padding: 130px 0 90px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--trustitec-main);
+  border-bottom: 1px solid var(--trustitec-border);
+  isolation: isolate;
+  perspective: 1100px;
+}
+
+body.trustitec-duotone section.page-title::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(58% 68% at 50% 48%, rgba(255, 255, 255, 0.09) 0%, rgba(16, 24, 33, 0.52) 52%, rgba(14, 20, 27, 0.96) 100%);
+  opacity: 1;
+  z-index: 1;
+  pointer-events: none;
+}
+
+body.trustitec-duotone section.page-title .tt-pt-bg {
+  position: absolute;
+  inset: -14%;
+  background-image:
+    linear-gradient(125deg, rgba(14, 20, 27, 0.84) 0%, rgba(16, 24, 33, 0.62) 55%, rgba(39, 48, 59, 0.42) 100%),
+    url("../images/home-2/hero/hero-bg.png");
+  background-position: center;
+  background-size: cover;
+  z-index: 0;
+  will-change: transform;
+  pointer-events: none;
+}
+
+body.trustitec-duotone section.page-title .tt-pt-spotlight {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 520px;
+  height: 520px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.03) 42%, transparent 72%);
+  transform: translate(-50%, -50%);
+  filter: blur(28px);
+  z-index: 1;
+  will-change: transform;
+  pointer-events: none;
+}
+
+body.trustitec-duotone section.page-title .tt-pt-grid {
+  position: absolute;
+  inset: -10%;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 72% 76% at 50% 50%, #000 18%, transparent 78%);
+  -webkit-mask-image: radial-gradient(ellipse 72% 76% at 50% 50%, #000 18%, transparent 78%);
+  z-index: 1;
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+
+body.trustitec-duotone section.page-title .tt-pt-frame {
+  position: absolute;
+  top: 52%;
+  left: 50%;
+  width: min(1040px, 88vw);
+  height: min(400px, 56vh);
+  transform: translate(-50%, -50%);
+  border-radius: 36px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(16, 24, 33, 0.22) 100%);
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  z-index: 2;
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+
+body.trustitec-duotone section.page-title .tt-pt-frame::before,
+body.trustitec-duotone section.page-title .tt-pt-frame::after {
+  content: "";
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  border-color: rgba(255, 255, 255, 0.55);
+  border-style: solid;
+}
+
+body.trustitec-duotone section.page-title .tt-pt-frame::before {
+  top: 18px;
+  left: 18px;
+  border-width: 2px 0 0 2px;
+  border-radius: 6px 0 0 0;
+}
+
+body.trustitec-duotone section.page-title .tt-pt-frame::after {
+  bottom: 18px;
+  right: 18px;
+  border-width: 0 2px 2px 0;
+  border-radius: 0 0 6px 0;
+}
+
+body.trustitec-duotone section.page-title .tt-pt-ring {
+  position: absolute;
+  top: 52%;
+  left: 50%;
+  width: min(560px, 76vw);
+  height: min(560px, 76vw);
+  border-radius: 50%;
+  border: 1px dashed rgba(255, 255, 255, 0.18);
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+
+body.trustitec-duotone section.page-title .tt-pt-ring-inner {
+  position: absolute;
+  top: 52%;
+  left: 50%;
+  width: min(410px, 58vw);
+  height: min(410px, 58vw);
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+
+body.trustitec-duotone section.page-title .tt-pt-watermark {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  transform: translate(-50%, -50%);
+  font-size: clamp(64px, 12vw, 172px);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.14);
+  user-select: none;
+  z-index: 2;
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+
+body.trustitec-duotone section.page-title .auto-container {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+}
+
+body.trustitec-duotone section.page-title .title-outer {
+  will-change: transform, opacity, filter;
+  transform-style: preserve-3d;
+}
+
+body.trustitec-duotone section.page-title .tt-pt-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 18px;
+  margin-bottom: 22px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  background: rgba(14, 20, 27, 0.78);
+  backdrop-filter: blur(10px);
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+body.trustitec-duotone section.page-title .tt-pt-eyebrow::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.85);
+}
+
+body.trustitec-duotone section.page-title .title {
+  font-size: clamp(36px, 5.4vw, 76px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.12;
+  margin-bottom: 22px;
+  color: #ffffff;
+  text-shadow: 0 14px 44px rgba(0, 0, 0, 0.55);
+  overflow: visible;
+}
+
+body.trustitec-duotone section.page-title .title .tt-pt-word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+body.trustitec-duotone section.page-title .page-breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 24px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(14, 20, 27, 0.82);
+  backdrop-filter: blur(10px);
+  margin-top: 4px;
+}
+
+body.trustitec-duotone section.page-title .tt-pt-scroll-cue {
+  position: absolute;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  z-index: 4;
+  pointer-events: none;
+}
+
+body.trustitec-duotone section.page-title .tt-pt-scroll-cue span {
+  font-size: 10px;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+body.trustitec-duotone section.page-title .tt-pt-scroll-cue i {
+  display: block;
+  width: 1px;
+  height: 30px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0) 100%);
+  animation: ttScrollPulse 1.8s ease-in-out infinite;
+}
+
+@keyframes ttScrollPulse {
+  0%, 100% {
+    transform: scaleY(0.65);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scaleY(1.1);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 991.98px) {
+  body.trustitec-duotone section.page-title {
+    min-height: 54vh;
+    padding: 135px 0 85px;
+  }
+
+  body.trustitec-duotone section.page-title .tt-pt-frame {
+    height: min(300px, 44vh);
+    border-radius: 24px;
+  }
+}
+
+@media (max-width: 767.98px) {
+  body.trustitec-duotone section.page-title {
+    min-height: 46vh;
+    padding: 130px 0 75px;
+  }
+
+  body.trustitec-duotone section.page-title .tt-pt-watermark {
+    font-size: 46px;
+  }
+
+  body.trustitec-duotone section.page-title .tt-pt-scroll-cue {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   Theme Switcher Button (Dark / Light)
+   ========================================================================== */
+body.trustitec-duotone .tt-theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background-color: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  font-size: 16px;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.25s ease;
+}
+
+body.trustitec-duotone .tt-theme-toggle:hover {
+  background-color: #ffffff;
+  color: #0b1f3a;
+  border-color: #ffffff;
+}
+
+body.trustitec-duotone .tt-theme-toggle--mobile {
+  width: auto;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  margin-left: auto;
+  margin-right: 12px;
+}
+
+body.trustitec-duotone .tt-theme-toggle--sticky {
+  margin-left: 16px;
+}
+
+/* ==========================================================================
+   Light Theme (html.tt-light) — Crisp Corporate White & Deep Navy Duotone
+   ========================================================================== */
+html.tt-light body.trustitec-duotone {
+  --trustitec-main: #ffffff;
+  --trustitec-second: #f3f6fa;
+  --trustitec-border: #d5dfec;
+  --theme-color1: #0b1f3a;
+  --theme-color1-rgb: 11, 31, 58;
+  --theme-color2: #ffffff;
+  --theme-color2-rgb: 255, 255, 255;
+  --theme-color3: #f3f6fa;
+  --theme-color3-rgb: 243, 246, 250;
+  --theme-color-black: #ffffff;
+  --theme-color-black-rgb: 255, 255, 255;
+  --theme-color-white: #0b1f3a;
+  --theme-color-white-rgb: 11, 31, 58;
+  --headings-color: #0b1f3a;
+  --text-color: #3d4f66;
+  --body-bg: #ffffff;
+  --border-color1-rgba: #d5dfec;
+  --border-color2-rgba: #d5dfec;
+  background-color: #ffffff;
+  color: #3d4f66;
+}
+
+/* Convert white transparent logo PNG to crisp deep navy (#0B1F3A) on light surfaces with zero edge artifacts */
+html.tt-light body.trustitec-duotone .main-header .logo img,
+html.tt-light body.trustitec-duotone .sticky-header .logo img,
+html.tt-light body.trustitec-duotone .mobile-menu .nav-logo img,
+html.tt-light body.trustitec-duotone .footer-section-2 .footer-logo img {
+  filter: brightness(0) saturate(100%) invert(10%) sepia(32%) saturate(2600%) hue-rotate(191deg) brightness(93%) contrast(97%);
+}
+
+/* Header, Sticky Header & Mobile Menu (never set backdrop-filter/transform on .header-1 so .sticky-header stays position:fixed!) */
+html.tt-light body.trustitec-duotone .header-1 {
+  background-color: transparent;
+  border-bottom: 0;
+}
+
+html.tt-light body.trustitec-duotone .header-1 .header-lower {
+  background-color: rgba(255, 255, 255, 0.96);
+  border-bottom: 1px solid #d5dfec;
+}
+
+html.tt-light body.trustitec-duotone .sticky-header {
+  background-color: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 8px 24px rgba(11, 31, 58, 0.08);
+  border-bottom: 1px solid #d5dfec;
+  z-index: 99999;
+}
+
+body.trustitec-duotone .sticky-header.fixed-header {
+  opacity: 1 !important;
+  visibility: visible !important;
+  z-index: 99999 !important;
+}
+
+html.tt-light body.trustitec-duotone .main-menu .navigation > li > a,
+html.tt-light body.trustitec-duotone .sticky-header .main-menu .navigation > li > a {
+  color: #0b1f3a;
+}
+
+html.tt-light body.trustitec-duotone .main-menu .navigation > li > a:hover,
+html.tt-light body.trustitec-duotone .main-menu .navigation > li.current > a {
+  color: #1769aa;
+}
+
+html.tt-light body.trustitec-duotone .main-menu .navigation > li > ul {
+  background-color: #ffffff;
+  border-color: #d5dfec;
+  box-shadow: 0 16px 40px rgba(11, 31, 58, 0.12);
+}
+
+html.tt-light body.trustitec-duotone .main-menu .navigation > li > ul > li {
+  border-bottom-color: #e6edf5;
+}
+
+html.tt-light body.trustitec-duotone .main-menu .navigation > li > ul > li > a {
+  color: #0b1f3a;
+}
+
+html.tt-light body.trustitec-duotone .main-menu .navigation > li > ul > li:hover > a {
+  color: #1769aa;
+}
+
+html.tt-light body.trustitec-duotone .header-1 .ui-btn-outer .ui-btn-search .search-btn,
+html.tt-light body.trustitec-duotone .tt-theme-toggle {
+  background-color: #f3f6fa;
+  border: 1px solid #d5dfec;
+  color: #0b1f3a;
+}
+
+html.tt-light body.trustitec-duotone .header-1 .ui-btn-outer .ui-btn-search .search-btn:hover,
+html.tt-light body.trustitec-duotone .tt-theme-toggle:hover {
+  background-color: #0b1f3a;
+  border-color: #0b1f3a;
+  color: #ffffff;
+}
+
+html.tt-light body.trustitec-duotone .header-1 .ui-btn-outer .ui-btn-search .header-btn {
+  background-color: #0b1f3a;
+  color: #ffffff;
+}
+
+html.tt-light body.trustitec-duotone .header-1 .ui-btn-outer .ui-btn-search .header-btn:hover {
+  background-color: #1769aa;
+  color: #ffffff;
+}
+
+html.tt-light body.trustitec-duotone .header-1 .mobile-nav-toggler span,
+html.tt-light body.trustitec-duotone .sticky-header .mobile-nav-toggler span {
+  background: #0b1f3a;
+}
+
+html.tt-light body.trustitec-duotone .mobile-menu .menu-box {
+  background: #ffffff;
+}
+
+html.tt-light body.trustitec-duotone .mobile-menu .navigation li > a,
+html.tt-light body.trustitec-duotone .mobile-menu .contact-list-one li,
+html.tt-light body.trustitec-duotone .mobile-menu .contact-list-one li a,
+html.tt-light body.trustitec-duotone .mobile-menu .close-btn {
+  color: #0b1f3a;
+}
+
+html.tt-light body.trustitec-duotone .mobile-menu .navigation li {
+  border-top-color: #e6edf5;
+}
+
+/* Global Typography & Utility overrides inside Light Mode */
+html.tt-light body.trustitec-duotone h1,
+html.tt-light body.trustitec-duotone h2,
+html.tt-light body.trustitec-duotone h3,
+html.tt-light body.trustitec-duotone h4,
+html.tt-light body.trustitec-duotone h5,
+html.tt-light body.trustitec-duotone h6 {
+  color: #0b1f3a;
+}
+
+html.tt-light body.trustitec-duotone p,
+html.tt-light body.trustitec-duotone .tt-hero-desc,
+html.tt-light body.trustitec-duotone .tt-card p,
+html.tt-light body.trustitec-duotone .tt-list li {
+  color: #3d4f66;
+}
+
+html.tt-light body.trustitec-duotone .tt-list li i {
+  color: #1769aa;
+}
+
+html.tt-light body.trustitec-duotone main .text-white,
+html.tt-light body.trustitec-duotone footer .text-white {
+  color: #0b1f3a !important;
+}
+
+html.tt-light body.trustitec-duotone .tt-promise-box,
+html.tt-light body.trustitec-duotone .tt-promise-box h3,
+html.tt-light body.trustitec-duotone .tt-promise-box p,
+html.tt-light body.trustitec-duotone .tt-promise-box a,
+html.tt-light body.trustitec-duotone .tt-promise-box .text-white {
+  color: #ffffff !important;
+}
+
+html.tt-light body.trustitec-duotone .title-shadow,
+html.tt-light body.trustitec-duotone .title-shadow-2,
+html.tt-light body.trustitec-duotone .title-shadow-2 span {
+  color: transparent;
+  -webkit-text-stroke: 2px rgba(11, 31, 58, 0.14);
+}
+
+html.tt-light body.trustitec-duotone .section-bg,
+html.tt-light body.trustitec-duotone .section-bg-3 {
+  background-color: #ffffff !important;
+}
+
+/* Hero Section Light Mode */
+html.tt-light body.trustitec-duotone #home {
+  background-color: #f3f6fa;
+  background-image: linear-gradient(135deg, #ffffff 0%, #f3f6fa 55%, #e6eef7 100%);
+}
+
+html.tt-light body.trustitec-duotone #home .hero-content .sub-title h6,
+html.tt-light body.trustitec-duotone #home .hero-content .hero-title {
+  color: #0b1f3a;
+}
+
+html.tt-light body.trustitec-duotone #home .hero-content .hero-title span {
+  color: #1769aa;
+}
+
+html.tt-light body.trustitec-duotone .tt-hero-subtitle {
+  color: #1769aa;
+}
+
+html.tt-light body.trustitec-duotone #home .hero-image > img {
+  background-color: #e6eef7;
+  filter: contrast(1.03);
+  mix-blend-mode: normal;
+  border-radius: 24px;
+}
+
+html.tt-light body.trustitec-duotone #home .hero-image .circle-box {
+  background-color: #0b1f3a;
+  box-shadow: 0 18px 40px rgba(11, 31, 58, 0.2);
+}
+
+html.tt-light body.trustitec-duotone #home .hero-image .circle-box .title,
+html.tt-light body.trustitec-duotone #home .hero-image .circle-box .text,
+html.tt-light body.trustitec-duotone #home .hero-image .circle-box .star i {
+  color: #ffffff;
+}
+
+html.tt-light body.trustitec-duotone #home .hero-image .hero-circle-box {
+  background-color: #0b1f3a;
+}
+
+html.tt-light body.trustitec-duotone #home .hero-image .hero-circle-box textPath {
+  fill: #ffffff;
+}
+
+html.tt-light body.trustitec-duotone #home .hero-image .hero-circle-box .icon {
+  background-color: #ffffff;
+  color: #0b1f3a;
+}
+
+html.tt-light body.trustitec-duotone #home .hero-image .box-text,
+html.tt-light body.trustitec-duotone #home .hero-image .box-text-2 {
+  background-color: #0b1f3a;
+  color: #ffffff;
+}
+
+/* Buttons in Light Mode */
+html.tt-light body.trustitec-duotone .theme-btn-main .theme-btn,
+html.tt-light body.trustitec-duotone .theme-btn-main .theme-btn-arrow-left,
+html.tt-light body.trustitec-duotone .theme-btn-main .theme-btn-arrow-right {
+  background-color: #0b1f3a;
+  color: #ffffff;
+}
+
+html.tt-light body.trustitec-duotone .theme-btn-main:hover .theme-btn,
+html.tt-light body.trustitec-duotone .theme-btn-main:hover .theme-btn-arrow-left,
+html.tt-light body.trustitec-duotone .theme-btn-main:hover .theme-btn-arrow-right {
+  background-color: #1769aa;
+  color: #ffffff;
+}
+
+html.tt-light body.trustitec-duotone .tt-btn-outline {
+  border-color: #0b1f3a;
+  color: #0b1f3a;
+}
+
+html.tt-light body.trustitec-duotone .tt-btn-outline:hover {
+  background-color: #0b1f3a;
+  color: #ffffff;
+}
+
+/* Inner Page-Title Banner in Light Mode */
+html.tt-light body.trustitec-duotone section.page-title {
+  background-color: #f3f6fa;
+  border-bottom-color: #d5dfec;
+}
+
+html.tt-light body.trustitec-duotone section.page-title::before {
+  background: radial-gradient(60% 70% at 50% 48%, rgba(255, 255, 255, 0.35) 0%, rgba(243, 246, 250, 0.72) 55%, rgba(232, 239, 248, 0.96) 100%);
+}
+
+html.tt-light body.trustitec-duotone section.page-title .tt-pt-bg {
+  background-image: linear-gradient(135deg, #ffffff 0%, #edf3fa 55%, #dce7f5 100%);
+}
+
+html.tt-light body.trustitec-duotone section.page-title .tt-pt-spotlight {
+  background: radial-gradient(circle, rgba(23, 105, 170, 0.14) 0%, rgba(11, 31, 58, 0.04) 45%, transparent 72%);
+}
+
+html.tt-light body.trustitec-duotone section.page-title .tt-pt-grid {
+  background-image:
+    linear-gradient(rgba(11, 31, 58, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(11, 31, 58, 0.06) 1px, transparent 1px);
+}
+
+html.tt-light body.trustitec-duotone section.page-title .tt-pt-frame {
+  border-color: rgba(11, 31, 58, 0.14);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(243, 246, 250, 0.45) 100%);
+  box-shadow: 0 24px 60px rgba(11, 31, 58, 0.08), inset 0 1px 0 #ffffff;
+}
+
+html.tt-light body.trustitec-duotone section.page-title .tt-pt-frame::before,
+html.tt-light body.trustitec-duotone section.page-title .tt-pt-frame::after {
+  border-color: rgba(11, 31, 58, 0.45);
+}
+
+html.tt-light body.trustitec-duotone section.page-title .tt-pt-ring {
+  border-color: rgba(11, 31, 58, 0.15);
+}
+
+html.tt-light body.trustitec-duotone section.page-title .tt-pt-ring-inner {
+  border-color: rgba(11, 31, 58, 0.09);
+}
+
+html.tt-light body.trustitec-duotone section.page-title .tt-pt-watermark {
+  -webkit-text-stroke: 1.5px rgba(11, 31, 58, 0.1);
+}
+
+html.tt-light body.trustitec-duotone section.page-title .tt-pt-eyebrow {
+  border-color: #cbd7e6;
+  background: rgba(255, 255, 255, 0.88);
+  color: #0b1f3a;
+}
+
+html.tt-light body.trustitec-duotone section.page-title .tt-pt-eyebrow::before {
+  background-color: #1769aa;
+  box-shadow: none;
+}
+
+html.tt-light body.trustitec-duotone section.page-title .title {
+  color: #0b1f3a;
+  text-shadow: none;
+}
+
+html.tt-light body.trustitec-duotone section.page-title .page-breadcrumb {
+  border-color: #cbd7e6;
+  background: rgba(255, 255, 255, 0.9);
+}
+
+html.tt-light body.trustitec-duotone section.page-title .page-breadcrumb li,
+html.tt-light body.trustitec-duotone section.page-title .page-breadcrumb li a,
+html.tt-light body.trustitec-duotone section.page-title .page-breadcrumb li::after {
+  color: #0b1f3a;
+}
+
+html.tt-light body.trustitec-duotone section.page-title .tt-pt-scroll-cue span {
+  color: rgba(11, 31, 58, 0.65);
+}
+
+html.tt-light body.trustitec-duotone section.page-title .tt-pt-scroll-cue i {
+  background: linear-gradient(180deg, rgba(11, 31, 58, 0.7) 0%, rgba(11, 31, 58, 0) 100%);
+}
+
+/* Cards, Badges, Tables, Forms, Accordions, Workflows in Light Mode */
+html.tt-light body.trustitec-duotone .tt-card {
+  background-color: #ffffff;
+  border-color: #d5dfec;
+  box-shadow: 0 10px 28px rgba(11, 31, 58, 0.05);
+}
+
+html.tt-light body.trustitec-duotone .tt-section-main .tt-card {
+  background-color: #f8fafd;
+}
+
+html.tt-light body.trustitec-duotone .tt-card:hover {
+  border-color: #1769aa;
+}
+
+html.tt-light body.trustitec-duotone .tt-card .tt-num,
+html.tt-light body.trustitec-duotone .tt-badge {
+  border-color: #cbd7e6;
+  background-color: #edf3fa;
+  color: #0b1f3a;
+}
+
+html.tt-light body.trustitec-duotone .tt-promise-box {
+  background-color: #0b1f3a !important;
+  border-color: #0b1f3a;
+}
+
+html.tt-light body.trustitec-duotone .tt-promise-box .tt-badge {
+  background-color: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.3);
+  color: #ffffff;
+}
+
+html.tt-light body.trustitec-duotone .tt-promise-box .theme-btn-main .theme-btn,
+html.tt-light body.trustitec-duotone .tt-promise-box .theme-btn-main .theme-btn-arrow-left,
+html.tt-light body.trustitec-duotone .tt-promise-box .theme-btn-main .theme-btn-arrow-right {
+  background-color: #ffffff;
+  color: #0b1f3a;
+}
+
+html.tt-light body.trustitec-duotone .tt-workflow-box,
+html.tt-light body.trustitec-duotone .tt-note-box {
+  background-color: #f3f6fa;
+  border-color: #cbd7e6;
+  color: #3d4f66;
+}
+
+html.tt-light body.trustitec-duotone .tt-workflow-box strong,
+html.tt-light body.trustitec-duotone .tt-note-box strong {
+  color: #0b1f3a;
+}
+
+html.tt-light body.trustitec-duotone .tt-pill {
+  background-color: #ffffff;
+  border-color: #cbd7e6;
+  color: #0b1f3a;
+}
+
+html.tt-light body.trustitec-duotone .tt-pill:hover,
+html.tt-light body.trustitec-duotone .tt-pill.active {
+  background-color: #0b1f3a;
+  border-color: #0b1f3a;
+  color: #ffffff;
+}
+
+html.tt-light body.trustitec-duotone .tt-table {
+  background-color: #ffffff;
+  color: #3d4f66;
+}
+
+html.tt-light body.trustitec-duotone .tt-table thead th {
+  background-color: #edf3fa;
+  color: #0b1f3a;
+}
+
+html.tt-light body.trustitec-duotone .tt-table th,
+html.tt-light body.trustitec-duotone .tt-table td {
+  border-bottom-color: #dbe3ee;
+}
+
+html.tt-light body.trustitec-duotone .tt-form .form-label,
+html.tt-light body.trustitec-duotone .tt-form .form-check-label {
+  color: #0b1f3a;
+}
+
+html.tt-light body.trustitec-duotone .tt-form .form-control,
+html.tt-light body.trustitec-duotone .tt-form .form-select {
+  background-color: #ffffff;
+  border-color: #cbd7e6;
+  color: #0b1f3a;
+}
+
+html.tt-light body.trustitec-duotone .tt-form .form-control::placeholder {
+  color: #6b7c93;
+}
+
+html.tt-light body.trustitec-duotone .tt-form .form-control:focus,
+html.tt-light body.trustitec-duotone .tt-form .form-select:focus {
+  border-color: #1769aa;
+}
+
+html.tt-light body.trustitec-duotone .tt-form .form-select option {
+  background-color: #ffffff;
+  color: #0b1f3a;
+}
+
+html.tt-light body.trustitec-duotone .tt-form-feedback {
+  background-color: #edf3fa;
+  border-color: #1769aa;
+  color: #0b1f3a;
+}
+
+/* Template Sections (Services, About, Milestones, Pricing, Case Studies, Testimonials, FAQ, Marquee, CTA) */
+html.tt-light body.trustitec-duotone .feature-card-items {
+  border-color: #d5dfec;
+}
+
+html.tt-light body.trustitec-duotone .feature-card-items .icon img {
+  filter: brightness(0.18);
+}
+
+html.tt-light body.trustitec-duotone .feature-card-items .arrow-icon {
+  color: #0b1f3a;
+  border-color: #cbd7e6;
+}
+
+html.tt-light body.trustitec-duotone .marquee-section.style-2 {
+  background-color: #0b1f3a;
+}
+
+html.tt-light body.trustitec-duotone .marquee-section.style-2 .text {
+  color: #ffffff;
+}
+
+html.tt-light body.trustitec-duotone .marquee-section.style-3 {
+  background-color: #e6eef7;
+}
+
+html.tt-light body.trustitec-duotone .marquee-section.style-3 .text {
+  color: #0b1f3a;
+}
+
+html.tt-light body.trustitec-duotone #services .service-block-two {
+  background-color: #ffffff;
+  border-color: #d5dfec;
+}
+
+html.tt-light body.trustitec-duotone #services .service-block-two::before {
+  background: #ffffff;
+}
+
+html.tt-light body.trustitec-duotone .pricing-block .inner-box {
+  background-color: #ffffff;
+  border: 1px solid #d5dfec;
+}
+
+html.tt-light body.trustitec-duotone .pricing-block .price span,
+html.tt-light body.trustitec-duotone .pricing-block .tag,
+html.tt-light body.trustitec-duotone .pricing-block .list li,
+html.tt-light body.trustitec-duotone .get-in-touch {
+  color: #0b1f3a;
+}
+
+html.tt-light body.trustitec-duotone .feature-ai-section .feature-block-card,
+html.tt-light body.trustitec-duotone .feature-ai-section .feature-block {
+  background-color: #f3f6fa;
+  border: 1px solid #d5dfec;
+}
+
+html.tt-light body.trustitec-duotone .work-two .step-btn {
+  background-color: #ffffff;
+  border-color: #0b1f3a;
+}
+
+html.tt-light body.trustitec-duotone .work-two .step-btn span {
+  color: #0b1f3a;
+}
+
+html.tt-light body.trustitec-duotone .work-two .work-block-two {
+  background: #ffffff;
+  border-color: #d5dfec;
+  box-shadow: 0 14px 36px rgba(11, 31, 58, 0.08);
+}
+
+html.tt-light body.trustitec-duotone .work-two .work-block-two:hover {
+  background: #f8fafd;
+  border-color: #1769aa;
+}
+
+html.tt-light body.trustitec-duotone .work-two .work-block-two .num {
+  background: linear-gradient(180deg, rgba(11, 31, 58, 0.24) 0%, rgba(11, 31, 58, 0.05) 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+html.tt-light body.trustitec-duotone .work-two .work-block-two .list li,
+html.tt-light body.trustitec-duotone .work-two .work-block-two .list li i {
+  color: #0b1f3a;
+}
+
+html.tt-light body.trustitec-duotone .tt-milestone-badge {
+  background-color: #edf3fa;
+  border-color: #cbd7e6;
+  color: #0b1f3a;
+}
+
+html.tt-light body.trustitec-duotone .tt-milestone-badge i,
+html.tt-light body.trustitec-duotone .tt-milestone-badge span {
+  color: #0b1f3a;
+}
+
+html.tt-light body.trustitec-duotone .about-section-2 .about-info .info-img {
+  background-color: #0b1f3a;
+}
+
+html.tt-light body.trustitec-duotone .about-section-2 .about-info .info-img img {
+  filter: none;
+}
+
+html.tt-light body.trustitec-duotone .about-section-2 .title b {
+  color: #1769aa !important;
+}
+
+html.tt-light body.trustitec-duotone .why-choose-us-section-2 {
+  background-color: #ffffff !important;
+  border-color: #d5dfec;
+}
+
+html.tt-light body.trustitec-duotone #why-us .why-choose-us-content-2 ul li {
+  background: #f8fafd;
+  border-color: #d5dfec;
+}
+
+html.tt-light body.trustitec-duotone #why-us .why-choose-us-content-2 ul li:hover {
+  background: #edf3fa;
+  border-color: #1769aa;
+}
+
+html.tt-light body.trustitec-duotone #portfolio .case-block-two {
+  background-color: #ffffff;
+  border: 1px solid #d5dfec;
+}
+
+html.tt-light body.trustitec-duotone #testimonials .testimonial-block-two {
+  background-color: #ffffff;
+  border-color: #d5dfec;
+}
+
+html.tt-light body.trustitec-duotone #testimonials .testimonial-block-two:hover {
+  background-color: #f8fafd;
+  border-color: #1769aa;
+}
+
+html.tt-light body.trustitec-duotone .accordion-box .block {
+  background: #ffffff;
+  border-color: #d5dfec;
+}
+
+html.tt-light body.trustitec-duotone .accordion-box .block.active-block {
+  background: #f3f6fa;
+  border-color: #1769aa;
+}
+
+html.tt-light body.trustitec-duotone .accordion-box .block .acc-btn,
+html.tt-light body.trustitec-duotone .accordion-box .block .acc-content .content .text {
+  color: #0b1f3a;
+}
+
+html.tt-light body.trustitec-duotone .accordion-box .block .acc-btn .icon {
+  background-color: #edf3fa;
+  color: #0b1f3a;
+}
+
+html.tt-light body.trustitec-duotone .accordion-box .block .acc-btn.active .icon {
+  background-color: #0b1f3a;
+  color: #ffffff;
+}
+
+/* Closing Let's Talk CTA in Light Mode */
+html.tt-light body.trustitec-duotone .lets-talk-section .lets-talk-area::before {
+  background-color: #0b1f3a;
+}
+
+html.tt-light body.trustitec-duotone .lets-talk-section .lets-talk-area .title,
+html.tt-light body.trustitec-duotone .lets-talk-section .lets-talk-area p {
+  color: #ffffff !important;
+}
+
+html.tt-light body.trustitec-duotone .lets-talk-section .lets-talk-area .arrow-icon {
+  background-color: #ffffff;
+  color: #0b1f3a;
+}
+
+html.tt-light body.trustitec-duotone .lets-talk-section .lets-talk-area .arrow-icon::before {
+  background-color: #f3f6fa;
+}
+
+html.tt-light body.trustitec-duotone .lets-talk-section .lets-talk-area .theme-btn-main .theme-btn,
+html.tt-light body.trustitec-duotone .lets-talk-section .lets-talk-area .theme-btn-main .theme-btn-arrow-left,
+html.tt-light body.trustitec-duotone .lets-talk-section .lets-talk-area .theme-btn-main .theme-btn-arrow-right {
+  background-color: #ffffff;
+  color: #0b1f3a;
+}
+
+/* Footer in Light Mode */
+html.tt-light body.trustitec-duotone .footer-section-2 {
+  background-color: #f3f6fa;
+  border-top-color: #d5dfec;
+}
+
+html.tt-light body.trustitec-duotone .footer-section-2 .footer-area-2 {
+  background-color: #ffffff;
+  border-color: #d5dfec;
+}
+
+html.tt-light body.trustitec-duotone .footer-section-2 .widget-title,
+html.tt-light body.trustitec-duotone .footer-section-2 .user-links li a,
+html.tt-light body.trustitec-duotone .footer-section-2 .footer-contact li,
+html.tt-light body.trustitec-duotone .footer-section-2 .footer-contact li a,
+html.tt-light body.trustitec-duotone .footer-section-2 .footer-bottom-text-2,
+html.tt-light body.trustitec-duotone .footer-section-2 .footer-content .social-icon a {
+  color: #0b1f3a !important;
+}
+
+html.tt-light body.trustitec-duotone .footer-section-2 .footer-content p {
+  color: #3d4f66 !important;
+  opacity: 1;
+}
+
+html.tt-light body.trustitec-duotone .footer-section-2 .footer-content p.fw-semibold {
+  color: #0b1f3a !important;
+}
+
+html.tt-light body.trustitec-duotone .footer-section-2 .footer-contact-link,
+html.tt-light body.trustitec-duotone .footer-section-2 .footer-contact-link .arrow-icon {
+  color: #1769aa !important;
+  border-bottom-color: rgba(23, 105, 170, 0.4);
+}
+
+html.tt-light body.trustitec-duotone .footer-section-2 .footer-bottom-text-2 {
+  border-top-color: #d5dfec;
+}
+
+html.tt-light body.trustitec-duotone .tt-legal-links a {
+  color: #475569;
+}
+
+html.tt-light body.trustitec-duotone .tt-legal-links a:hover {
+  color: #0b1f3a;
+}
+
+html.tt-light body.trustitec-duotone .scroll-to-top {
+  background-color: #0b1f3a;
+  color: #ffffff;
+}
+
+html.tt-light body.trustitec-duotone #cursorDot {
+  border-color: #0b1f3a;
+  background-color: #0b1f3a;
+}
+
+/* About Us Executive Bento Visual & Clean Commitment Box */
+body.trustitec-duotone .tt-about-hero-card {
+  position: relative;
+  border-radius: 24px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #101622;
+  aspect-ratio: 16 / 10;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.38);
+}
+
+body.trustitec-duotone .tt-about-hero-card img,
+body.trustitec-duotone .tt-about-thumb-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s ease;
+}
+
+body.trustitec-duotone .tt-about-hero-badge {
+  position: absolute;
+  left: 18px;
+  bottom: 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: rgba(11, 15, 22, 0.82);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+body.trustitec-duotone .tt-about-badge-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #38bdf8;
+  box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.22);
+}
+
+body.trustitec-duotone .tt-about-presence-card {
+  height: 100%;
+  min-height: 196px;
+  padding: 22px 20px;
+  border-radius: 20px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.02) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+body.trustitec-duotone .tt-about-avatars {
+  display: flex;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+body.trustitec-duotone .tt-about-avatars img {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #0e141f;
+  margin-left: -10px;
+}
+
+body.trustitec-duotone .tt-about-avatars img:first-child {
+  margin-left: 0;
+}
+
+body.trustitec-duotone .tt-about-avatar-plus {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #0b111b;
+  font-weight: 700;
+  font-size: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: -10px;
+  border: 2px solid #0e141f;
+}
+
+body.trustitec-duotone .tt-about-presence-title {
+  color: #ffffff;
+  font-size: 17px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+body.trustitec-duotone .tt-about-presence-locs {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 12.5px;
+  line-height: 1.55;
+  margin: 0;
+}
+
+body.trustitec-duotone .tt-about-thumb-card {
+  height: 100%;
+  min-height: 196px;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #101622;
+}
+
+body.trustitec-duotone .about-section-2 .about-content-style-2 .box-item {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.025) 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-left: 3px solid #ffffff !important;
+  border-radius: 16px !important;
+  padding: 22px 26px !important;
+  margin-top: 26px !important;
+  box-shadow: none !important;
+}
+
+body.trustitec-duotone .about-section-2 .about-content-style-2 .box-item::before,
+body.trustitec-duotone .about-section-2 .about-content-style-2 .box-item::after {
+  display: none !important;
+  content: none !important;
+}
+
+body.trustitec-duotone .about-section-2 .about-content-style-2 .box-item .box-title {
+  font-size: 19px !important;
+  line-height: 1.5 !important;
+  font-weight: 500 !important;
+  margin: 0 !important;
+  color: #ffffff !important;
+}
+
+html.tt-light body.trustitec-duotone .tt-about-hero-card,
+html.tt-light body.trustitec-duotone .tt-about-thumb-card {
+  border-color: #d5dfec;
+  background: #f1f5f9;
+}
+
+html.tt-light body.trustitec-duotone .tt-about-hero-badge {
+  background: rgba(255, 255, 255, 0.92);
+  color: #0b1f3a;
+  border-color: rgba(11, 31, 58, 0.14);
+}
+
+html.tt-light body.trustitec-duotone .tt-about-presence-card {
+  background: #ffffff;
+  border-color: #d5dfec;
+}
+
+html.tt-light body.trustitec-duotone .tt-about-avatars img,
+html.tt-light body.trustitec-duotone .tt-about-avatar-plus {
+  border-color: #ffffff;
+}
+
+html.tt-light body.trustitec-duotone .tt-about-avatar-plus {
+  background: #0b1f3a;
+  color: #ffffff;
+}
+
+html.tt-light body.trustitec-duotone .tt-about-presence-title {
+  color: #0b1f3a;
+}
+
+html.tt-light body.trustitec-duotone .tt-about-presence-locs {
+  color: #475569;
+}
+
+html.tt-light body.trustitec-duotone .about-section-2 .about-content-style-2 .box-item {
+  background: #ffffff !important;
+  border: 1px solid #d5dfec !important;
+  border-left: 3px solid #0b1f3a !important;
+}
+
+html.tt-light body.trustitec-duotone .about-section-2 .about-content-style-2 .box-item .box-title {
+  color: #0b1f3a !important;
+}
+
+/* Full-Bleed Cinematic Home Hero Background */
+@keyframes ttHeroKenBurns {
+  0% { transform: scale(1.02); }
+  50% { transform: scale(1.08); }
+  100% { transform: scale(1.02); }
+}
+
+body.trustitec-duotone section.hero-2.tt-hero-fullbleed {
+  position: relative !important;
+  min-height: 100vh !important;
+  padding: 150px 0 88px !important;
+  display: flex !important;
+  align-items: center !important;
+  overflow: hidden !important;
+  background-image: none !important;
+  background-color: #070a10 !important;
+}
+
+body.trustitec-duotone section.hero-2.tt-hero-fullbleed .tt-hero-bg-media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+body.trustitec-duotone section.hero-2.tt-hero-fullbleed .tt-hero-bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 28%;
+  display: block;
+  filter: contrast(1.05) saturate(1.04) brightness(0.84);
+  animation: ttHeroKenBurns 26s ease-in-out infinite;
+}
+
+body.trustitec-duotone section.hero-2.tt-hero-fullbleed .tt-hero-bg-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(6, 9, 15, 0.72) 0%, rgba(6, 9, 15, 0.18) 28%, rgba(6, 9, 15, 0.25) 68%, rgba(8, 12, 19, 0.88) 100%),
+    linear-gradient(102deg, rgba(6, 9, 15, 0.86) 0%, rgba(7, 11, 18, 0.62) 48%, rgba(6, 9, 15, 0.26) 100%);
+}
+
+body.trustitec-duotone section.hero-2.tt-hero-fullbleed .tt-hero-container { position: relative; z-index: 2; }
+body.trustitec-duotone section.hero-2.tt-hero-fullbleed .hero-content { text-align: left !important; max-width: 760px; }
+body.trustitec-duotone section.hero-2.tt-hero-fullbleed .hero-title { text-align: left !important; color: #ffffff !important; margin-bottom: 18px !important; }
+body.trustitec-duotone section.hero-2.tt-hero-fullbleed .tt-hero-intro { margin: 0 !important; text-align: left !important; }
+body.trustitec-duotone section.hero-2.tt-hero-fullbleed .tt-hero-desc { max-width: 650px; margin-left: 0 !important; text-align: left !important; }
+body.trustitec-duotone section.hero-2.tt-hero-fullbleed .tt-btn-group { justify-content: flex-start !important; }
+body.trustitec-duotone section.hero-2.tt-hero-fullbleed .tt-hero-chips { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 26px; }
+body.trustitec-duotone section.hero-2.tt-hero-fullbleed .tt-hero-chip { display: inline-flex; padding: 8px 18px; border-radius: 999px; background: rgba(255,255,255,0.14); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.28); color: #fff !important; font-size: 13.5px; font-weight: 600; }
+body.trustitec-duotone section.hero-2.tt-hero-fullbleed .tt-hero-float-stack { display: flex; flex-direction: column; align-items: flex-end; gap: 24px; }
+body.trustitec-duotone section.hero-2.tt-hero-fullbleed .tt-hero-metric-card { width: 240px; padding: 24px 22px; border-radius: 22px; background: rgba(10,14,22,0.68); backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,0.2); text-align: center; }
+body.trustitec-duotone section.hero-2.tt-hero-fullbleed .tt-hero-metric-card .title { font-size: 46px; font-weight: 700; line-height: 1; color: #fff !important; margin-bottom: 10px; }
+body.trustitec-duotone section.hero-2.tt-hero-fullbleed .tt-hero-badge-wheel { position: relative !important; inset: auto !important; transform: none !important; margin: 0 !important; }
+
+/* Official Partners (Microsoft & AWS) + Logo Marquee */
+body.trustitec-duotone .tt-partner-card { height: 100%; padding: 34px 32px; border-radius: 22px; background: linear-gradient(155deg, rgba(255,255,255,0.065) 0%, rgba(255,255,255,0.02) 100%); border: 1px solid rgba(255,255,255,0.13); display: flex; flex-direction: column; transition: transform 0.3s ease, border-color 0.3s ease; }
+body.trustitec-duotone .tt-partner-card-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; padding-bottom: 22px; margin-bottom: 22px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+body.trustitec-duotone .tt-partner-brand { display: inline-flex; align-items: center; gap: 12px; color: #fff; }
+body.trustitec-duotone .tt-partner-wordmark { font-size: 26px; font-weight: 700; color: #fff; }
+body.trustitec-duotone .tt-partner-verified { display: inline-flex; align-items: center; gap: 7px; padding: 6px 14px; border-radius: 999px; background: rgba(0,164,239,0.14); border: 1px solid rgba(0,164,239,0.38); color: #67d4ff; font-size: 12.5px; font-weight: 600; }
+body.trustitec-duotone .tt-partner-verified--aws { background: rgba(255,153,0,0.14); border-color: rgba(255,153,0,0.42); color: #ffb84d; }
+body.trustitec-duotone .tt-partner-title { font-size: 23px; font-weight: 600; color: #fff; margin-bottom: 12px; }
+body.trustitec-duotone .tt-partner-desc { color: rgba(255,255,255,0.76); font-size: 15px; line-height: 1.68; margin-bottom: 20px; }
+body.trustitec-duotone .tt-partner-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+body.trustitec-duotone .tt-partner-tags span { padding: 5px 12px; border-radius: 999px; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12); color: rgba(255,255,255,0.88); font-size: 12.5px; }
+body.trustitec-duotone .tt-partner-link { display: inline-flex; align-items: center; color: #fff; font-weight: 600; font-size: 14.5px; text-decoration: none; }
+@keyframes ttPartnerMarqueeScroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+body.trustitec-duotone .tt-partner-marquee { position: relative; overflow: hidden; padding: 18px 0; border-top: 1px solid rgba(255,255,255,0.1); border-bottom: 1px solid rgba(255,255,255,0.1); mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%); -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%); }
+body.trustitec-duotone .tt-partner-marquee-track { display: flex; width: max-content; animation: ttPartnerMarqueeScroll 30s linear infinite; }
+body.trustitec-duotone .tt-partner-marquee:hover .tt-partner-marquee-track { animation-play-state: paused; }
+body.trustitec-duotone .tt-partner-marquee-group { display: flex; align-items: center; gap: 18px; padding-right: 18px; }
+body.trustitec-duotone .tt-pm-item { display: inline-flex; align-items: center; gap: 12px; padding: 12px 22px; border-radius: 999px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12); color: #fff; font-size: 14.5px; font-weight: 500; white-space: nowrap; }
+html.tt-light body.trustitec-duotone .tt-partner-card { background: #fff; border-color: #d5dfec; }
+html.tt-light body.trustitec-duotone .tt-partner-brand, html.tt-light body.trustitec-duotone .tt-partner-wordmark, html.tt-light body.trustitec-duotone .tt-partner-title, html.tt-light body.trustitec-duotone .tt-partner-link, html.tt-light body.trustitec-duotone .tt-pm-item { color: #0b1f3a !important; }
+html.tt-light body.trustitec-duotone .tt-partner-desc { color: #475569; }
+html.tt-light body.trustitec-duotone .tt-pm-item { background: #fff; border-color: #d5dfec; }
