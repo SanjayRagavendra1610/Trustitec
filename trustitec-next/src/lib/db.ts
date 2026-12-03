@@ -1,6 +1,17 @@
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
+
+export function getDataRootDir(): string {
+  if (process.env.TRUSTITEC_DATA_DIR) {
+    return process.env.TRUSTITEC_DATA_DIR;
+  }
+  if (process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME) {
+    return path.join(os.tmpdir(), "trustitec-data");
+  }
+  return path.join(process.cwd(), "data");
+}
 
 export interface ContactEnquiry {
   id: number;
@@ -118,7 +129,7 @@ const globalForDb = globalThis as unknown as {
 };
 
 function initDatabase(): DatabaseSync {
-  const dataDir = path.join(process.cwd(), "data");
+  const dataDir = getDataRootDir();
   if (!fs.existsSync(dataDir)) {
     fs.mkdirSync(dataDir, { recursive: true });
   }

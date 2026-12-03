@@ -2,9 +2,9 @@ import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 import sharp from "sharp";
-import { getDb, type SiteMediaItem } from "./db";
+import { getDataRootDir, getDb, type SiteMediaItem } from "./db";
 
-const MEDIA_DIR = path.join(process.cwd(), "data", "media");
+const MEDIA_DIR = path.join(getDataRootDir(), "media");
 
 const ALLOWED_IMAGE_EXTS: Record<string, string> = {
   ".png": "image/png",

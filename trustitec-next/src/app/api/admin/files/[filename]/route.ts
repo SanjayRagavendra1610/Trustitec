@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { NextResponse } from "next/server";
 import { getAdminSession } from "@/lib/auth";
+import { getUploadsDir } from "@/lib/uploads";
 
 export async function GET(
   _req: Request,
@@ -18,7 +19,7 @@ export async function GET(
     return NextResponse.json({ error: "Invalid filename." }, { status: 400 });
   }
 
-  const filePath = path.join(process.cwd(), "data", "uploads", safeName);
+  const filePath = path.join(getUploadsDir(), safeName);
   if (!fs.existsSync(filePath)) {
     return NextResponse.json({ error: "File not found." }, { status: 404 });
   }
