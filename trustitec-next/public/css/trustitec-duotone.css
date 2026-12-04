@@ -2181,6 +2181,7 @@ body.trustitec-duotone section.hero-2.tt-hero-fullbleed .tt-hero-bg-media {
   z-index: 0;
   overflow: hidden;
   pointer-events: none;
+  background: #040a1a;
 }
 
 body.trustitec-duotone section.hero-2.tt-hero-fullbleed .tt-hero-bg-img {
@@ -2198,9 +2199,9 @@ body.trustitec-duotone section.hero-2.tt-hero-fullbleed .tt-hero-bg-video {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 62% center;
+  object-position: 60% center;
   display: block;
-  filter: contrast(1.06) saturate(1.04) brightness(0.86);
+  background: #040a1a;
   pointer-events: none;
 }
 
@@ -2229,9 +2230,7 @@ body.trustitec-duotone section.hero-2.tt-hero-fullbleed .hero-content .sub-title
   gap: 8px;
   padding: 7px 16px;
   border-radius: 999px;
-  background: rgba(8, 20, 48, 0.56);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background: rgba(8, 20, 48, 0.78);
   border: 1px solid rgba(255, 255, 255, 0.22);
   margin-bottom: 22px;
 }
@@ -2290,15 +2289,13 @@ body.trustitec-duotone section.hero-2.tt-hero-fullbleed .tt-hero-chip {
   align-items: center;
   padding: 8px 18px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.14);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background: rgba(14, 34, 82, 0.72);
   border: 1px solid rgba(255, 255, 255, 0.28);
   color: #ffffff !important;
   font-size: 13.5px;
   font-weight: 600;
   text-decoration: none;
-  transition: all 0.25s ease;
+  transition: background-color 0.22s ease, color 0.22s ease;
 }
 
 body.trustitec-duotone section.hero-2.tt-hero-fullbleed .tt-hero-chip:hover {
@@ -2311,8 +2308,7 @@ body.trustitec-duotone section.hero-2.tt-hero-fullbleed .tt-btn-group {
 }
 
 body.trustitec-duotone section.hero-2.tt-hero-fullbleed .tt-btn-outline {
-  background: rgba(8, 20, 48, 0.45);
-  backdrop-filter: blur(8px);
+  background: rgba(8, 20, 48, 0.74);
   border-color: rgba(255, 255, 255, 0.55) !important;
   color: #ffffff !important;
 }
@@ -2333,12 +2329,10 @@ body.trustitec-duotone section.hero-2.tt-hero-fullbleed .tt-hero-metric-card {
   width: 240px;
   padding: 24px 22px;
   border-radius: 22px;
-  background: rgba(8, 20, 48, 0.68);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(7, 18, 46, 0.84);
+  border: 1px solid rgba(147, 197, 253, 0.28);
   text-align: center;
-  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.36);
 }
 
 body.trustitec-duotone section.hero-2.tt-hero-fullbleed .tt-hero-metric-card .title {
@@ -5813,8 +5807,8 @@ body.trustitec-duotone .header-1.tt-header-over-hero .header-lower {
 
 body.trustitec-duotone section.hero-2.tt-hero-fullbleed .tt-hero-bg-overlay {
   background:
-    linear-gradient(180deg, rgba(6, 15, 38, 0.42) 0%, rgba(10, 24, 58, 0.16) 28%, rgba(10, 24, 58, 0.36) 72%, rgba(7, 18, 43, 0.96) 100%),
-    linear-gradient(104deg, rgba(7, 18, 43, 0.86) 0%, rgba(14, 34, 84, 0.56) 46%, rgba(30, 64, 175, 0.16) 100%) !important;
+    linear-gradient(180deg, rgba(4, 10, 26, 0.44) 0%, rgba(4, 10, 26, 0.08) 32%, rgba(4, 10, 26, 0.16) 72%, rgba(7, 18, 43, 0.96) 100%),
+    linear-gradient(100deg, rgba(4, 10, 26, 0.82) 0%, rgba(7, 18, 48, 0.50) 44%, rgba(12, 32, 88, 0.02) 100%) !important;
 }
 
 /* Light Mode: Keep Home top header seamlessly transparent with crisp white logo & links over dark Hero image */
@@ -6888,16 +6882,10 @@ html.tt-light body.trustitec-duotone .tt-channel-tile:hover .tt-channel-tile-arr
 }
 
 /* ============================================================
-   MINIMALIST DRAWER-ONLY HEADER + LOWERED HERO 99.9% CARD
+   CLEAN HEADER DRAWER TOGGLER + LOWERED HERO 99.9% CARD
    ============================================================ */
 
-/* Always show the right-side Hamburger Drawer Toggler on ALL viewports (Desktop + Mobile + Sticky) */
-body.trustitec-duotone .header-1.tt-header-drawer-only .header-lower .nav-outer {
-  width: 100%;
-  justify-content: space-between;
-}
-
-body.trustitec-duotone .header-1.tt-header-drawer-only .mobile-nav-toggler,
+body.trustitec-duotone .header-1 .mobile-nav-toggler.tt-drawer-toggler,
 body.trustitec-duotone .sticky-header .mobile-nav-toggler.tt-drawer-toggler {
   display: inline-flex !important;
   flex-direction: column !important;
@@ -6918,14 +6906,14 @@ body.trustitec-duotone .sticky-header .mobile-nav-toggler.tt-drawer-toggler {
   transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
 }
 
-body.trustitec-duotone .header-1.tt-header-drawer-only .mobile-nav-toggler:hover,
+body.trustitec-duotone .header-1 .mobile-nav-toggler.tt-drawer-toggler:hover,
 body.trustitec-duotone .sticky-header .mobile-nav-toggler.tt-drawer-toggler:hover {
   background: rgba(30, 64, 175, 0.78);
   border-color: rgba(147, 197, 253, 0.65);
   transform: translateY(-1px);
 }
 
-body.trustitec-duotone .header-1.tt-header-drawer-only .mobile-nav-toggler span,
+body.trustitec-duotone .header-1 .mobile-nav-toggler.tt-drawer-toggler span,
 body.trustitec-duotone .sticky-header .mobile-nav-toggler.tt-drawer-toggler span {
   position: static !important;
   top: auto !important;
@@ -6942,22 +6930,22 @@ body.trustitec-duotone .sticky-header .mobile-nav-toggler.tt-drawer-toggler span
   transition: width 0.25s ease;
 }
 
-body.trustitec-duotone .header-1.tt-header-drawer-only .mobile-nav-toggler span:first-child,
+body.trustitec-duotone .header-1 .mobile-nav-toggler.tt-drawer-toggler span:first-child,
 body.trustitec-duotone .sticky-header .mobile-nav-toggler.tt-drawer-toggler span:first-child {
   width: 22px !important;
 }
 
-body.trustitec-duotone .header-1.tt-header-drawer-only .mobile-nav-toggler span:nth-child(2),
+body.trustitec-duotone .header-1 .mobile-nav-toggler.tt-drawer-toggler span:nth-child(2),
 body.trustitec-duotone .sticky-header .mobile-nav-toggler.tt-drawer-toggler span:nth-child(2) {
   width: 17px !important;
 }
 
-body.trustitec-duotone .header-1.tt-header-drawer-only .mobile-nav-toggler span:last-child,
+body.trustitec-duotone .header-1 .mobile-nav-toggler.tt-drawer-toggler span:last-child,
 body.trustitec-duotone .sticky-header .mobile-nav-toggler.tt-drawer-toggler span:last-child {
   width: 12px !important;
 }
 
-body.trustitec-duotone .header-1.tt-header-drawer-only .mobile-nav-toggler:hover span,
+body.trustitec-duotone .header-1 .mobile-nav-toggler.tt-drawer-toggler:hover span,
 body.trustitec-duotone .sticky-header .mobile-nav-toggler.tt-drawer-toggler:hover span {
   width: 22px !important;
 }
@@ -6985,47 +6973,22 @@ html.tt-light body.trustitec-duotone .sticky-header .mobile-nav-toggler.tt-drawe
   background: #ffffff !important;
 }
 
-/* Minimalist Sticky Header Right Action Cluster */
+/* Sticky Header Layout with Restored Desktop Nav + Right Action Cluster */
 body.trustitec-duotone .sticky-header .inner-container {
   justify-content: space-between;
   align-items: center;
+  gap: 18px;
+}
+
+body.trustitec-duotone .sticky-header .nav-outer {
+  pointer-events: auto;
 }
 
 body.trustitec-duotone .tt-sticky-actions {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-}
-
-body.trustitec-duotone .tt-sticky-search-btn {
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  border: 1px solid rgba(122, 162, 255, 0.34);
-  background: rgba(14, 33, 78, 0.72);
-  color: #ffffff;
-  align-items: center;
-  justify-content: center;
-  font-size: 15px;
-  cursor: pointer;
-  transition: background 0.25s ease, color 0.25s ease;
-}
-
-body.trustitec-duotone .tt-sticky-search-btn:hover {
-  background: #2b59d9;
-  color: #ffffff;
-}
-
-html.tt-light body.trustitec-duotone .tt-sticky-search-btn {
-  background: #f1f5ff;
-  border-color: #bfd3fa;
-  color: #0f2357;
-}
-
-html.tt-light body.trustitec-duotone .tt-sticky-search-btn:hover {
-  background: #1e40af;
-  border-color: #1e40af;
-  color: #ffffff;
+  flex-shrink: 0;
 }
 
 body.trustitec-duotone .tt-sticky-cta-btn {
@@ -7038,6 +7001,7 @@ body.trustitec-duotone .tt-sticky-cta-btn {
   color: #ffffff !important;
   font-size: 13.5px;
   font-weight: 600;
+  white-space: nowrap;
   text-decoration: none;
   transition: background 0.25s ease, transform 0.25s ease;
 }
@@ -7137,20 +7101,16 @@ body.trustitec-duotone .sticky-header {
 body.trustitec-duotone .sticky-header::before {
   content: "";
   position: absolute;
-  inset: 0 0 -30px 0;
+  inset: 0 0 -28px 0;
   z-index: -1;
   pointer-events: none;
   background: linear-gradient(
     180deg,
-    rgba(7, 18, 43, 0.88) 0%,
-    rgba(7, 18, 43, 0.62) 45%,
-    rgba(7, 18, 43, 0.22) 76%,
+    rgba(7, 18, 43, 0.94) 0%,
+    rgba(7, 18, 43, 0.80) 48%,
+    rgba(7, 18, 43, 0.34) 78%,
     rgba(7, 18, 43, 0) 100%
   );
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  mask-image: linear-gradient(180deg, #000 0%, #000 52%, transparent 100%);
-  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 52%, transparent 100%);
 }
 
 html.tt-light body.trustitec-duotone .sticky-header {
@@ -7180,4 +7140,1332 @@ body.trustitec-duotone .sticky-header .inner-container {
 body.trustitec-duotone .sticky-header .logo,
 body.trustitec-duotone .sticky-header .tt-sticky-actions {
   pointer-events: auto;
+}
+
+/* ============================================================
+   LENIS.DEV MOTION SYSTEM — ZERO-LAG SMOOTH SCROLL, SINGLE
+   SLIM SCROLLBAR, PERSISTENT 3D HAND BACKDROP & 5-ACT HOME
+   ============================================================ */
+
+/* Official Lenis Structural Rules — Override Bootstrap scroll-behavior: smooth */
+html,
+html.lenis,
+html.lenis body,
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+  height: auto;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Single Ultra-Slim Native Royal Blue Scrollbar (Eliminates Double-Scrollbar Jank) */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(122, 162, 255, 0.58) #060e23;
+}
+
+html::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+html::-webkit-scrollbar-track {
+  background: #060e23;
+}
+
+html::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #2b59d9 0%, #7aa2ff 100%);
+  border-radius: 999px;
+}
+
+html::-webkit-scrollbar-thumb:hover {
+  background: #93c5fd;
+}
+
+html.tt-light {
+  scrollbar-color: rgba(30, 64, 175, 0.5) #edf2ff;
+}
+
+html.tt-light::-webkit-scrollbar-track {
+  background: #edf2ff;
+}
+
+html.tt-light::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #1e40af 0%, #2b59d9 100%);
+}
+
+/* Clean Page Layering: Header > Footer > Home Top > Home Acts FG > 3D Hand Stage */
+body.trustitec-duotone .page-wrapper > header {
+  position: relative;
+  z-index: 1000;
+}
+
+body.trustitec-duotone .page-wrapper > main {
+  position: relative;
+  z-index: 2;
+}
+
+body.trustitec-duotone .page-wrapper > footer {
+  position: relative;
+  z-index: 10;
+  background-color: #07122b;
+}
+
+html.tt-light body.trustitec-duotone .page-wrapper > footer {
+  background-color: #f1f5ff;
+}
+
+/* Keep Home Top Sections cleanly opaque above Fixed 3D Hand Stage + clip rotated Marquee */
+body.trustitec-duotone .tt-proof-strip,
+body.trustitec-duotone .tt-partners-section,
+body.trustitec-duotone .marquee-area2 {
+  position: relative;
+  z-index: 6;
+  contain: layout style paint;
+}
+
+body.trustitec-duotone section.hero-2.tt-hero-fullbleed {
+  position: relative;
+  z-index: 6;
+}
+
+body.trustitec-duotone .marquee-area2 {
+  overflow: hidden !important;
+  background: #07122b;
+  padding: 42px 0;
+}
+
+html.tt-light body.trustitec-duotone .marquee-area2 {
+  background: #f1f5ff;
+}
+
+/* Ultra-Lightweight GPU-Only Global Atmospheric Layer (0% JS/CPU per frame) */
+body.trustitec-duotone .tt-lenis-ambient-layer {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+body.trustitec-duotone .tt-lenis-ambient-aura {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(62% 48% at 50% 100%, rgba(43, 89, 217, 0.16) 0%, rgba(7, 18, 43, 0) 72%);
+}
+
+html.tt-light body.trustitec-duotone .tt-lenis-ambient-aura {
+  background: radial-gradient(60% 44% at 50% 100%, rgba(43, 89, 217, 0.06) 0%, rgba(255, 255, 255, 0) 70%);
+}
+
+body.trustitec-duotone .tt-lenis-ambient-stars {
+  position: absolute;
+  inset: 0;
+  opacity: 0.42;
+  background-image:
+    radial-gradient(1.5px 1.5px at 14% 22%, rgba(147, 197, 253, 0.72), transparent 60%),
+    radial-gradient(1.2px 1.2px at 28% 68%, rgba(186, 216, 255, 0.58), transparent 60%),
+    radial-gradient(1.6px 1.6px at 46% 18%, rgba(147, 197, 253, 0.65), transparent 60%),
+    radial-gradient(1.2px 1.2px at 64% 82%, rgba(186, 216, 255, 0.55), transparent 60%),
+    radial-gradient(1.6px 1.6px at 82% 34%, rgba(147, 197, 253, 0.72), transparent 60%),
+    radial-gradient(1.2px 1.2px at 91% 74%, rgba(186, 216, 255, 0.52), transparent 60%),
+    radial-gradient(1.4px 1.4px at 36% 42%, rgba(147, 197, 253, 0.52), transparent 60%),
+    radial-gradient(1.4px 1.4px at 73% 56%, rgba(186, 216, 255, 0.58), transparent 60%);
+}
+
+html.tt-light body.trustitec-duotone .tt-lenis-ambient-stars {
+  opacity: 0.14;
+}
+
+/* Lenis-Style Hollow Ring + Micro Center Dot Cursor */
+body.trustitec-duotone .tt-cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(147, 197, 253, 0.75);
+  background: transparent;
+  pointer-events: none;
+  z-index: 999999;
+  transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s ease,
+    background 0.25s ease;
+}
+
+body.trustitec-duotone .tt-cursor-ring.is-hovering {
+  width: 52px;
+  height: 52px;
+  border-color: #ffffff;
+  background: rgba(43, 89, 217, 0.14);
+}
+
+html.tt-light body.trustitec-duotone .tt-cursor-ring {
+  border-color: rgba(30, 64, 175, 0.65);
+}
+
+html.tt-light body.trustitec-duotone .tt-cursor-ring.is-hovering {
+  border-color: #0f2357;
+  background: rgba(30, 64, 175, 0.1);
+}
+
+/* Masked Line-Up Kinetic Typography Wrapper */
+body.trustitec-duotone .tt-lenis-line {
+  overflow: hidden;
+  padding-bottom: 0.08em;
+}
+
+/* Home Hero: Lenis-Style Looping Vertical Retracting "SCROLL TO EXPLORE" Hairline */
+@keyframes ttLenisScrollLine {
+  0% {
+    transform-origin: top;
+    transform: scaleY(0);
+    opacity: 0.2;
+  }
+  35% {
+    transform-origin: top;
+    transform: scaleY(1);
+    opacity: 1;
+  }
+  65% {
+    transform-origin: bottom;
+    transform: scaleY(1);
+    opacity: 1;
+  }
+  100% {
+    transform-origin: bottom;
+    transform: scaleY(0);
+    opacity: 0.2;
+  }
+}
+
+body.trustitec-duotone section.hero-2.tt-hero-fullbleed .tt-hero-scroll-hint {
+  position: absolute;
+  left: 40px;
+  bottom: 26px;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  pointer-events: none;
+}
+
+body.trustitec-duotone section.hero-2.tt-hero-fullbleed .tt-hero-scroll-line {
+  position: relative;
+  display: block;
+  width: 2px;
+  height: 44px;
+  background: rgba(147, 197, 253, 0.2);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+body.trustitec-duotone section.hero-2.tt-hero-fullbleed .tt-hero-scroll-line i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, #93c5fd 0%, #2b59d9 100%);
+  animation: ttLenisScrollLine 2.2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+body.trustitec-duotone section.hero-2.tt-hero-fullbleed .tt-hero-scroll-label {
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(226, 236, 255, 0.86);
+}
+
+/* ============================================================
+   PERSISTENT FIXED 3D SCULPTURAL HAND BACKDROP STAGE
+   (Matches lenis.dev: Obsidian Sapphire Glass -> Satin Chrome)
+   ============================================================ */
+body.trustitec-duotone .tt-lenis-home-exp {
+  position: relative;
+}
+
+body.trustitec-duotone .tt-hand-stage-fixed {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 0.28s ease;
+}
+
+body.trustitec-duotone .tt-hand-bg-dark {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #050c20 0%, #07122b 52%, #050c20 100%);
+}
+
+html.tt-light body.trustitec-duotone .tt-hand-bg-dark {
+  background: linear-gradient(180deg, #eef3ff 0%, #f4f7ff 100%);
+}
+
+body.trustitec-duotone .tt-hand-bg-aura {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(56% 42% at 52% 96%, rgba(43, 89, 217, 0.28) 0%, rgba(15, 35, 87, 0.08) 46%, rgba(5, 12, 32, 0) 76%),
+    radial-gradient(38% 36% at 50% 48%, rgba(59, 130, 246, 0.12) 0%, rgba(5, 12, 32, 0) 72%);
+}
+
+html.tt-light body.trustitec-duotone .tt-hand-bg-aura {
+  background: radial-gradient(56% 44% at 54% 92%, rgba(43, 89, 217, 0.1) 0%, rgba(244, 247, 255, 0) 72%);
+}
+
+body.trustitec-duotone .tt-hand-bg-stars {
+  display: none;
+}
+
+body.trustitec-duotone .tt-hand-bg-white {
+  position: absolute;
+  inset: 0;
+  background: #f4f7ff;
+  opacity: 0;
+  will-change: opacity;
+}
+
+body.trustitec-duotone .tt-hand-rig-anchor {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: hidden;
+}
+
+@keyframes ttHandWaveFloat {
+  0% {
+    transform: translate3d(0px, 0px, 0) rotate(-1.5deg);
+  }
+  50% {
+    transform: translate3d(3px, -6px, 0) rotate(1.5deg);
+  }
+  100% {
+    transform: translate3d(0px, 0px, 0) rotate(-1.5deg);
+  }
+}
+
+body.trustitec-duotone .tt-hand-rig {
+  position: relative;
+  width: min(64vh, 46vw, 600px);
+  aspect-ratio: 3 / 4;
+  margin-bottom: -8vh;
+  transform-origin: 50% 96%;
+  will-change: transform, opacity;
+  contain: layout style;
+}
+
+body.trustitec-duotone .tt-hand-wave-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 94%;
+  animation: ttHandWaveFloat 8.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+body.trustitec-duotone .tt-hand-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+  pointer-events: none;
+  will-change: opacity;
+}
+
+body.trustitec-duotone .tt-hand-img--dark {
+  opacity: 1;
+}
+
+body.trustitec-duotone .tt-hand-img--light {
+  opacity: 0;
+}
+
+body.trustitec-duotone .tt-lenis-acts-fg {
+  position: relative;
+  z-index: 3;
+}
+
+/* ============================================================
+   HORIZONTAL SCROLL-SCRUBBED SHOWCASE TRACK (ACT 2)
+   ============================================================ */
+body.trustitec-duotone .tt-lenis-showcase-wrap {
+  position: relative;
+  height: 235vh;
+  background: transparent;
+  border-top: 1px solid rgba(99, 145, 255, 0.14);
+  border-bottom: 1px solid rgba(99, 145, 255, 0.14);
+}
+
+body.trustitec-duotone .tt-lenis-showcase-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  padding: 96px 0 38px;
+}
+
+body.trustitec-duotone .tt-lenis-showcase-progress {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: rgba(122, 162, 255, 0.14);
+}
+
+body.trustitec-duotone .tt-lenis-showcase-progress-fill {
+  height: 100%;
+  transform-origin: left center;
+  background: linear-gradient(90deg, #1e40af 0%, #3b82f6 65%, #93c5fd 100%);
+  box-shadow: 0 0 12px rgba(59, 130, 246, 0.65);
+  will-change: transform;
+}
+
+body.trustitec-duotone .tt-lenis-showcase-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 34px;
+}
+
+body.trustitec-duotone .tt-lenis-showcase-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #7aa2ff;
+  margin-bottom: 10px;
+}
+
+body.trustitec-duotone .tt-lenis-showcase-title {
+  font-size: clamp(28px, 3.6vw, 48px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  margin: 0;
+}
+
+body.trustitec-duotone .tt-lenis-showcase-title span {
+  color: #7aa2ff;
+}
+
+body.trustitec-duotone .tt-lenis-showcase-meta {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-shrink: 0;
+}
+
+body.trustitec-duotone .tt-lenis-showcase-counter {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: rgba(197, 214, 245, 0.72);
+}
+
+body.trustitec-duotone .tt-lenis-showcase-counter strong {
+  color: #ffffff;
+  font-size: 20px;
+}
+
+body.trustitec-duotone .tt-lenis-showcase-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: rgba(30, 64, 175, 0.26);
+  border: 1px solid rgba(122, 162, 255, 0.42);
+  color: #ffffff !important;
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+body.trustitec-duotone .tt-lenis-showcase-all:hover {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: #07122b !important;
+  transform: translateY(-2px);
+}
+
+body.trustitec-duotone .tt-lenis-showcase-viewport {
+  width: 100%;
+  overflow: visible;
+  padding-left: max(24px, calc((100vw - 1296px) / 2));
+}
+
+body.trustitec-duotone .tt-lenis-showcase-track {
+  display: flex;
+  gap: 28px;
+  width: max-content;
+  will-change: transform;
+}
+
+body.trustitec-duotone .tt-lenis-card {
+  width: min(500px, 40vw);
+  min-width: 390px;
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  flex-shrink: 0;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body.trustitec-duotone .tt-lenis-card:hover {
+  transform: translateY(-6px);
+}
+
+body.trustitec-duotone .tt-lenis-card-media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #0b1b42;
+  border: 1px solid rgba(122, 162, 255, 0.28);
+  box-shadow: 0 22px 48px rgba(3, 9, 24, 0.5);
+  margin-bottom: 16px;
+}
+
+body.trustitec-duotone .tt-lenis-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body.trustitec-duotone .tt-lenis-card:hover .tt-lenis-card-media img {
+  transform: scale(1.05);
+}
+
+body.trustitec-duotone .tt-lenis-card-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(7, 18, 43, 0.04) 35%, rgba(7, 18, 43, 0.72) 100%);
+  pointer-events: none;
+}
+
+body.trustitec-duotone .tt-lenis-card-tag {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  padding: 5px 12px;
+  border-radius: 8px;
+  background: rgba(8, 20, 48, 0.88);
+  border: 1px solid rgba(147, 197, 253, 0.38);
+  color: #e6efff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+body.trustitec-duotone .tt-lenis-card-tag.is-featured {
+  background: linear-gradient(135deg, #1e40af 0%, #2b59d9 100%);
+  border-color: rgba(191, 219, 254, 0.55);
+  color: #ffffff;
+}
+
+body.trustitec-duotone .tt-lenis-card-arrow {
+  position: absolute;
+  right: 16px;
+  top: 16px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(8, 20, 48, 0.78);
+  border: 1px solid rgba(147, 197, 253, 0.38);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+body.trustitec-duotone .tt-lenis-card:hover .tt-lenis-card-arrow {
+  background: #ffffff;
+  color: #07122b;
+  transform: translate(2px, -2px);
+}
+
+body.trustitec-duotone .tt-lenis-card-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 5px;
+}
+
+body.trustitec-duotone .tt-lenis-card-info h3 {
+  font-size: 20px;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0;
+  line-height: 1.25;
+}
+
+body.trustitec-duotone .tt-lenis-card-metric {
+  font-size: 12px;
+  font-weight: 600;
+  color: #7aa2ff;
+  white-space: nowrap;
+}
+
+body.trustitec-duotone .tt-lenis-card-info p {
+  font-size: 14px;
+  color: #b8cbed;
+  margin: 0;
+  line-height: 1.5;
+}
+
+body.trustitec-duotone .tt-lenis-showcase-hint {
+  margin-top: 28px;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(147, 197, 253, 0.78);
+}
+
+body.trustitec-duotone .tt-lenis-hint-line {
+  display: inline-block;
+  width: 36px;
+  height: 1.5px;
+  background: linear-gradient(90deg, #7aa2ff 0%, transparent 100%);
+}
+
+/* Light Mode — Horizontal Showcase */
+html.tt-light body.trustitec-duotone .tt-lenis-showcase-wrap {
+  border-color: #c7d7f8;
+}
+
+html.tt-light body.trustitec-duotone .tt-lenis-showcase-eyebrow,
+html.tt-light body.trustitec-duotone .tt-lenis-showcase-title span,
+html.tt-light body.trustitec-duotone .tt-lenis-card-metric {
+  color: #1e40af;
+}
+
+html.tt-light body.trustitec-duotone .tt-lenis-showcase-title,
+html.tt-light body.trustitec-duotone .tt-lenis-showcase-counter strong,
+html.tt-light body.trustitec-duotone .tt-lenis-card-info h3 {
+  color: #0f2357;
+}
+
+html.tt-light body.trustitec-duotone .tt-lenis-showcase-counter,
+html.tt-light body.trustitec-duotone .tt-lenis-card-info p,
+html.tt-light body.trustitec-duotone .tt-lenis-showcase-hint {
+  color: #3b4d70;
+}
+
+html.tt-light body.trustitec-duotone .tt-lenis-showcase-all {
+  background: #ffffff;
+  border-color: #c7d7f8;
+  color: #0f2357 !important;
+}
+
+html.tt-light body.trustitec-duotone .tt-lenis-showcase-all:hover {
+  background: #0f2357;
+  border-color: #0f2357;
+  color: #ffffff !important;
+}
+
+html.tt-light body.trustitec-duotone .tt-lenis-card-media {
+  border-color: #c7d7f8;
+  box-shadow: 0 18px 40px rgba(15, 35, 87, 0.12);
+}
+
+/* Mobile & Tablet: Native Horizontal Swipe Carousel (No Scroll Lock) */
+@media (max-width: 991.98px) {
+  body.trustitec-duotone .tt-lenis-showcase-wrap {
+    height: auto !important;
+    padding: 64px 0;
+  }
+
+  body.trustitec-duotone .tt-lenis-showcase-sticky {
+    position: relative !important;
+    height: auto !important;
+    padding: 0;
+    overflow: visible;
+  }
+
+  body.trustitec-duotone .tt-lenis-showcase-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  body.trustitec-duotone .tt-lenis-showcase-viewport {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x mandatory;
+    padding: 0 18px 12px;
+  }
+
+  body.trustitec-duotone .tt-lenis-showcase-track {
+    gap: 16px;
+    transform: none !important;
+  }
+
+  body.trustitec-duotone .tt-lenis-card {
+    width: 84vw;
+    min-width: 280px;
+    max-width: 380px;
+    scroll-snap-align: start;
+  }
+}
+
+/* ============================================================
+   FULL LENIS.DEV HOME EXPERIENCE (ACTS 1, 3, 4 & 5)
+   ============================================================ */
+
+/* Preserve Existing TrustITec Sticky Header & Auto-Adapt Contrast Over Ice-White Stage */
+body.trustitec-duotone.tt-over-light-stage .sticky-header::before {
+  background: linear-gradient(
+    180deg,
+    rgba(244, 247, 255, 0.96) 0%,
+    rgba(244, 247, 255, 0.8) 50%,
+    rgba(244, 247, 255, 0.24) 80%,
+    rgba(244, 247, 255, 0) 100%
+  ) !important;
+}
+
+body.trustitec-duotone.tt-over-light-stage .sticky-header .logo img {
+  filter: brightness(0) saturate(100%) invert(12%) sepia(64%) saturate(2200%) hue-rotate(213deg) brightness(92%) contrast(98%) !important;
+}
+
+body.trustitec-duotone.tt-over-light-stage .sticky-header .main-menu .navigation > li > a {
+  color: #0f2357 !important;
+}
+
+body.trustitec-duotone.tt-over-light-stage .sticky-header .main-menu .navigation > li.current > a,
+body.trustitec-duotone.tt-over-light-stage .sticky-header .main-menu .navigation > li > a:hover {
+  color: #2b59d9 !important;
+}
+
+body.trustitec-duotone.tt-over-light-stage .sticky-header .tt-theme-toggle {
+  background-color: #ffffff !important;
+  border-color: #c7d7f8 !important;
+  color: #0f2357 !important;
+}
+
+body.trustitec-duotone.tt-over-light-stage .sticky-header .mobile-nav-toggler.tt-drawer-toggler {
+  background: #ffffff !important;
+  border-color: #c7d7f8 !important;
+}
+
+body.trustitec-duotone.tt-over-light-stage .sticky-header .mobile-nav-toggler.tt-drawer-toggler span {
+  background: #0f2357 !important;
+}
+
+/* ACT 1: Static Pinned Left "WHY / TRUSTITEC?" + Scrolling Right 4 Pillars (f_003 - f_005) */
+body.trustitec-duotone .tt-why-sticky-section {
+  position: relative;
+  padding: 130px 0 150px;
+  background: transparent;
+  overflow: visible;
+}
+
+body.trustitec-duotone .tt-why-sticky-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: clamp(44px, 7vw, 120px);
+  align-items: stretch;
+}
+
+body.trustitec-duotone .tt-why-sticky-left {
+  position: relative;
+  height: 100%;
+}
+
+body.trustitec-duotone .tt-why-sticky-pin {
+  position: sticky;
+  top: 25vh;
+  padding-bottom: 48px;
+}
+
+body.trustitec-duotone .tt-why-giant-title {
+  display: flex;
+  flex-direction: column;
+  font-size: clamp(46px, 5.8vw, 88px);
+  font-weight: 800;
+  line-height: 0.94;
+  letter-spacing: -0.04em;
+  color: #ffffff;
+  margin: 0 0 24px;
+  text-transform: uppercase;
+  text-shadow: 0 12px 38px rgba(4, 10, 28, 0.6);
+}
+
+body.trustitec-duotone .tt-why-line {
+  display: block;
+}
+
+body.trustitec-duotone .tt-why-brand-line {
+  white-space: nowrap;
+}
+
+body.trustitec-duotone .tt-why-sticky-lead {
+  max-width: 390px;
+  font-size: 16px;
+  line-height: 1.65;
+  color: rgba(219, 234, 254, 0.84);
+  margin: 0;
+  text-shadow: 0 2px 14px rgba(4, 10, 28, 0.72);
+}
+
+body.trustitec-duotone .tt-why-sticky-right {
+  display: flex;
+  flex-direction: column;
+  gap: 195px;
+  padding: 12vh 0 24vh clamp(0px, 3vw, 44px);
+}
+
+body.trustitec-duotone .tt-why-pillar-block {
+  max-width: 540px;
+}
+
+body.trustitec-duotone .tt-why-pillar-title {
+  font-size: clamp(24px, 2.7vw, 38px);
+  font-weight: 800;
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: #6d9cff;
+  margin: 0 0 16px;
+  text-shadow: 0 6px 26px rgba(4, 10, 28, 0.65);
+}
+
+body.trustitec-duotone .tt-why-pillar-body {
+  font-size: 17px;
+  line-height: 1.7;
+  color: #e8f0ff;
+  margin: 0;
+  text-shadow: 0 2px 16px rgba(4, 10, 28, 0.85);
+}
+
+/* Light Mode adaptation for Act 1 */
+html.tt-light body.trustitec-duotone .tt-why-giant-title {
+  color: #0a1838;
+  text-shadow: none;
+}
+
+html.tt-light body.trustitec-duotone .tt-why-sticky-lead,
+html.tt-light body.trustitec-duotone .tt-why-pillar-body {
+  color: #2d4066;
+  text-shadow: none;
+}
+
+html.tt-light body.trustitec-duotone .tt-why-pillar-title {
+  color: #1e40af;
+  text-shadow: none;
+}
+
+/* ACT 3: Crisp Cinematic "ENTER TRUSTITEC" Portal -> Ice-White Manifesto */
+body.trustitec-duotone .tt-portal-wrap {
+  position: relative;
+  height: 255vh;
+  background: transparent;
+}
+
+body.trustitec-duotone .tt-portal-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+body.trustitec-duotone .tt-portal-pre {
+  position: absolute;
+  top: 13vh;
+  left: max(28px, 4vw);
+  z-index: 2;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+body.trustitec-duotone .tt-portal-pre-line {
+  font-size: clamp(48px, 7.2vw, 108px);
+  font-weight: 800;
+  line-height: 0.94;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+  text-transform: uppercase;
+}
+
+html.tt-light body.trustitec-duotone .tt-portal-pre-line {
+  color: #0a1838;
+}
+
+body.trustitec-duotone .tt-portal-pre-accent {
+  color: #7aa2ff;
+}
+
+html.tt-light body.trustitec-duotone .tt-portal-pre-accent {
+  color: #2b59d9;
+}
+
+body.trustitec-duotone .tt-portal-zoom-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+body.trustitec-duotone .tt-portal-zoom-word {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  text-transform: uppercase;
+  transform-origin: 50% 50%;
+  will-change: transform, opacity;
+  opacity: 0;
+}
+
+body.trustitec-duotone .tt-portal-zoom-kicker {
+  font-size: clamp(16px, 1.8vw, 24px);
+  font-weight: 700;
+  letter-spacing: 0.42em;
+  color: #7aa2ff;
+  margin-bottom: 14px;
+}
+
+body.trustitec-duotone .tt-portal-zoom-brand {
+  font-size: clamp(48px, 7.2vw, 112px);
+  font-weight: 900;
+  line-height: 0.96;
+  letter-spacing: 0.06em;
+  color: #ffffff;
+  text-shadow: 0 12px 48px rgba(43, 89, 217, 0.45);
+}
+
+html.tt-light body.trustitec-duotone .tt-portal-zoom-brand {
+  color: #0a1838;
+  text-shadow: none;
+}
+
+body.trustitec-duotone .tt-portal-manifesto {
+  position: relative;
+  z-index: 6;
+  width: 100%;
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+body.trustitec-duotone .tt-manifesto-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 12px;
+}
+
+body.trustitec-duotone .tt-manifesto-copy {
+  font-size: clamp(28px, 3.85vw, 55px);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  color: #0a1838 !important;
+  margin: 0 0 34px;
+  text-shadow: 0 1px 18px rgba(244, 247, 255, 0.72);
+}
+
+body.trustitec-duotone .tt-manifesto-accent {
+  color: #2b59d9 !important;
+  text-decoration: none;
+  border-bottom: 2px solid rgba(43, 89, 217, 0.25);
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+body.trustitec-duotone .tt-manifesto-accent:hover {
+  color: #0f2357 !important;
+  border-bottom-color: #0f2357;
+}
+
+body.trustitec-duotone .tt-manifesto-sub {
+  font-size: 16px;
+  font-weight: 500;
+  color: #334770;
+}
+
+body.trustitec-duotone .tt-manifesto-sub a {
+  color: #2b59d9 !important;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* ACT 4: "TRUSTITEC BRINGS / THE SCALE" 01-07 Cascading Diagonal Deck
+   Crisp frosted surface -> zero jumbled bleed-through text, locked 120fps! */
+body.trustitec-duotone .tt-deck-wrap {
+  position: relative;
+  height: 300vh;
+  background: transparent;
+}
+
+body.trustitec-duotone .tt-deck-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+}
+
+body.trustitec-duotone .tt-deck-heading {
+  position: absolute;
+  top: 13vh;
+  right: max(32px, 4vw);
+  text-align: right;
+  z-index: 1;
+  pointer-events: none;
+}
+
+body.trustitec-duotone .tt-deck-heading-top {
+  font-size: clamp(32px, 4.1vw, 62px);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+  color: #0a1838;
+  text-transform: uppercase;
+}
+
+body.trustitec-duotone .tt-deck-heading-sub {
+  font-size: clamp(32px, 4.1vw, 62px);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+  color: #93a7cb;
+  text-transform: uppercase;
+}
+
+body.trustitec-duotone .tt-deck-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+body.trustitec-duotone .tt-deck-card {
+  position: absolute;
+  left: var(--deck-left);
+  top: var(--deck-top);
+  width: clamp(255px, 24vw, 350px);
+  height: clamp(325px, 47vh, 430px);
+  padding: 26px 26px 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.97) 0%, rgba(246, 249, 255, 0.95) 100%);
+  border: 1px solid rgba(15, 35, 87, 0.18);
+  box-shadow: 0 20px 44px rgba(15, 35, 87, 0.10);
+  text-decoration: none;
+  will-change: transform, opacity;
+  transition: border-color 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+}
+
+body.trustitec-duotone .tt-deck-card:hover {
+  background: rgba(255, 255, 255, 0.96);
+  border-color: #2b59d9;
+  box-shadow: 0 24px 54px rgba(30, 64, 175, 0.16);
+}
+
+body.trustitec-duotone .tt-deck-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+body.trustitec-duotone .tt-deck-card-num {
+  font-size: clamp(54px, 5.2vw, 80px);
+  font-weight: 800;
+  line-height: 0.88;
+  letter-spacing: -0.04em;
+  color: #2b59d9;
+}
+
+body.trustitec-duotone .tt-deck-card-arrow {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(15, 35, 87, 0.2);
+  color: #0f2357;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  transition: background 0.22s ease, color 0.22s ease, border-color 0.22s ease;
+}
+
+body.trustitec-duotone .tt-deck-card:hover .tt-deck-card-arrow {
+  background: #2b59d9;
+  border-color: #2b59d9;
+  color: #ffffff;
+}
+
+body.trustitec-duotone .tt-deck-card-foot h3 {
+  font-size: clamp(18px, 1.55vw, 23px);
+  font-weight: 800;
+  line-height: 1.16;
+  letter-spacing: -0.015em;
+  color: #0a1838 !important;
+  text-transform: uppercase;
+  margin: 0 0 10px;
+}
+
+body.trustitec-duotone .tt-deck-card-foot p {
+  font-size: 13.5px;
+  line-height: 1.52;
+  color: #42557a !important;
+  margin: 0;
+}
+
+/* ACT 5: Monumental Asymmetric Closing Statement + Dual-Tone Split CTA (f_021 - f_022) */
+body.trustitec-duotone .tt-closing-lenis-section {
+  position: relative;
+  min-height: 86vh;
+  padding: 112px 0 96px;
+  background: transparent;
+  display: flex;
+  align-items: stretch;
+  border-top: 1px solid rgba(15, 35, 87, 0.08);
+}
+
+body.trustitec-duotone .tt-closing-lenis-inner {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 72px;
+}
+
+body.trustitec-duotone .tt-closing-giant {
+  display: flex;
+  flex-direction: column;
+  font-size: clamp(46px, 6.8vw, 102px);
+  font-weight: 800;
+  line-height: 0.94;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+body.trustitec-duotone .tt-closing-dark {
+  color: #0a1838;
+}
+
+body.trustitec-duotone .tt-closing-blue {
+  color: #2b59d9;
+}
+
+body.trustitec-duotone .tt-closing-bottom-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+body.trustitec-duotone .tt-closing-giant--right {
+  text-align: right;
+  text-shadow: 0 2px 22px rgba(244, 247, 255, 0.8);
+}
+
+body.trustitec-duotone .tt-closing-cta-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+/* Iconic lenis.dev Dual-Tone Split Pill CTA Button (f_001 & f_021) */
+body.trustitec-duotone .tt-lenis-split-btn {
+  display: inline-flex;
+  align-items: stretch;
+  border-radius: 12px;
+  padding: 4px;
+  background: #2b59d9;
+  border: 1.5px solid #2b59d9;
+  text-decoration: none;
+  box-shadow: 0 18px 40px rgba(30, 64, 175, 0.24);
+  transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+body.trustitec-duotone .tt-lenis-split-icon {
+  width: 48px;
+  height: 46px;
+  border-radius: 9px;
+  background: #0a1838;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  flex-shrink: 0;
+  transition: transform 0.25s ease;
+}
+
+body.trustitec-duotone .tt-lenis-split-label {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 28px;
+  font-size: 13.5px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: #ffffff;
+  text-transform: uppercase;
+  transition: color 0.25s ease;
+}
+
+body.trustitec-duotone .tt-lenis-split-btn:hover {
+  background: #ffffff;
+  border-color: #0a1838;
+  transform: translateY(-2px);
+  box-shadow: 0 22px 48px rgba(10, 24, 56, 0.18);
+}
+
+body.trustitec-duotone .tt-lenis-split-btn:hover .tt-lenis-split-label {
+  color: #0a1838;
+}
+
+body.trustitec-duotone .tt-lenis-split-btn:hover .tt-lenis-split-icon {
+  transform: scale(1.04);
+}
+
+body.trustitec-duotone .tt-closing-secondary-link {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: #1e40af !important;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+body.trustitec-duotone .tt-closing-secondary-link:hover {
+  color: #0a1838 !important;
+}
+
+/* Mobile & Tablet Responsive Adaptation for Acts 1, 3, 4 & 5 */
+@media (max-width: 991.98px) {
+  body.trustitec-duotone .tt-hand-rig {
+    width: min(74vw, 380px);
+    margin-bottom: -4vh;
+  }
+
+  body.trustitec-duotone .tt-why-sticky-section {
+    padding: 76px 0;
+  }
+
+  body.trustitec-duotone .tt-why-sticky-grid {
+    grid-template-columns: 1fr;
+    gap: 44px;
+  }
+
+  body.trustitec-duotone .tt-why-sticky-pin {
+    position: relative;
+    top: auto;
+  }
+
+  body.trustitec-duotone .tt-why-giant-title {
+    font-size: clamp(38px, 10.5vw, 60px);
+  }
+
+  body.trustitec-duotone .tt-why-sticky-right {
+    gap: 44px;
+    padding: 0;
+  }
+
+  body.trustitec-duotone .tt-portal-wrap {
+    height: auto !important;
+    padding: 72px 0;
+  }
+
+  body.trustitec-duotone .tt-portal-sticky {
+    position: relative !important;
+    height: auto !important;
+  }
+
+  body.trustitec-duotone .tt-deck-wrap {
+    height: auto !important;
+    padding: 64px 0;
+  }
+
+  body.trustitec-duotone .tt-deck-sticky {
+    position: relative !important;
+    height: auto !important;
+    overflow: visible;
+  }
+
+  body.trustitec-duotone .tt-deck-heading {
+    position: relative;
+    top: auto;
+    right: auto;
+    text-align: left;
+    padding: 0 20px;
+    margin-bottom: 28px;
+  }
+
+  body.trustitec-duotone .tt-deck-stage {
+    display: flex;
+    overflow-x: auto;
+    gap: 16px;
+    padding: 4px 20px 16px;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  body.trustitec-duotone .tt-deck-card {
+    position: relative !important;
+    left: auto !important;
+    top: auto !important;
+    flex: 0 0 80vw;
+    max-width: 320px;
+    height: 310px;
+    scroll-snap-align: start;
+  }
+
+  body.trustitec-duotone .tt-closing-lenis-section {
+    min-height: auto;
+    padding: 72px 0;
+  }
+
+  body.trustitec-duotone .tt-closing-giant--right {
+    text-align: left;
+  }
 }

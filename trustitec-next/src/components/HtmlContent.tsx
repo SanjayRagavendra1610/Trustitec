@@ -24,13 +24,17 @@ export default function HtmlContent({ html }: HtmlContentProps) {
     let out = html;
 
     // Handle Home Hero background slot directly (supports both MP4/WebM video and custom images)
-    const heroMedia = byKey["hero_main"] || "/videos/trustitec-hero-bg.mp4";
+    const rawHeroMedia = byKey["hero_main"] || "/videos/trustitec-hero-bg.mp4";
+    const heroMedia =
+      rawHeroMedia === "/videos/trustitec-hero-bg.mp4"
+        ? "/videos/trustitec-hero-bg.mp4?v=2"
+        : rawHeroMedia;
     if (HERO_IMG_RE.test(out)) {
       const safeSrc = escapeAttr(heroMedia);
       if (VIDEO_URL_RE.test(heroMedia)) {
         out = out.replace(
           HERO_IMG_RE,
-          `<video class="tt-hero-bg-video" src="${safeSrc}" poster="/images/trustitec-hero.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>`
+          `<video class="tt-hero-bg-video" src="${safeSrc}" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>`
         );
       } else if (heroMedia && heroMedia !== "/images/trustitec-hero.jpg") {
         out = out.replace(HERO_IMG_RE, (imgTag) =>
@@ -49,23 +53,41 @@ export default function HtmlContent({ html }: HtmlContentProps) {
     return out;
   }, [html, byKey, overrides]);
 
-  // Ensure muted autoplay kicks off reliably after dangerouslySetInnerHTML mounts
+  // Auto-play Hero video ONLY while visible in viewport (pauses off-screen to free 100% video decode GPU/CPU!)
   useEffect(() => {
     const root = containerRef.current;
     if (!root) return;
-    const videos = root.querySelectorAll<HTMLVideoElement>("video.tt-hero-bg-video");
-    videos.forEach((video) => {
-      video.muted = true;
-      video.defaultMuted = true;
-      video.playsInline = true;
-      video.loop = true;
-      const playPromise = video.play();
-      if (playPromise && typeof playPromise.catch === "function") {
-        playPromise.catch(() => {
-          // Browser blocked autoplay (e.g. Low Power Mode) — crisp poster image stays visible
-        });
-      }
-    });
+    const videos = Array.from(root.querySelectorAll<HTMLVideoElement>("video.tt-hero-bg-video"));
+    if (!videos.length) return;
+
+    const tryPlay = (v: HTMLVideoElement) => {
+      v.muted = true;
+      v.defaultMuted = true;
+      v.playsInline = true;
+      v.loop = true;
+      const p = v.play();
+      if (p && typeof p.catch === "function") p.catch(() => {});
+    };
+
+    videos.forEach(tryPlay);
+
+    if (typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          const v = entry.target as HTMLVideoElement;
+          if (entry.isIntersecting) {
+            tryPlay(v);
+          } else {
+            v.pause();
+          }
+        }
+      },
+      { rootMargin: "120px 0px" }
+    );
+
+    videos.forEach((v) => io.observe(v));
+    return () => io.disconnect();
   }, [resolvedHtml]);
 
   const handleClick = (e: MouseEvent<HTMLDivElement>) => {

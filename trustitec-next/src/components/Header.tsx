@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
-import { FormEvent, useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 import { useMediaUrl } from "./SiteMediaProvider";
 import ThemeToggle from "./ThemeToggle";
 
@@ -52,12 +52,9 @@ const NAV_ITEMS: NavItem[] = [
 
 export default function Header() {
   const pathname = usePathname() || "/";
-  const router = useRouter();
   const logoUrl = useMediaUrl("site_logo", "/images/trustitec-logo-official.png");
   const [isSticky, setIsSticky] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [searchOpen, setSearchOpen] = useState(false);
-  const [searchQuery, setSearchQuery] = useState("");
   const [openMobileGroups, setOpenMobileGroups] = useState<Record<string, boolean>>({});
 
   useEffect(() => {
@@ -78,7 +75,6 @@ export default function Header() {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         setMobileOpen(false);
-        setSearchOpen(false);
       }
     };
     window.addEventListener("keydown", onKeyDown);
@@ -89,17 +85,7 @@ export default function Header() {
   }, [mobileOpen]);
 
   useEffect(() => {
-    if (searchOpen) {
-      document.body.classList.add("moblie-search-active");
-    } else {
-      document.body.classList.remove("moblie-search-active");
-    }
-    return () => document.body.classList.remove("moblie-search-active");
-  }, [searchOpen]);
-
-  useEffect(() => {
     setMobileOpen(false);
-    setSearchOpen(false);
   }, [pathname]);
 
   const isActive = (item: NavItem) => {
@@ -110,20 +96,38 @@ export default function Header() {
     return pathname === item.href || pathname.startsWith(`${item.href}/`);
   };
 
-  const handleSearchSubmit = (e: FormEvent) => {
-    e.preventDefault();
-    const q = searchQuery.trim();
-    setSearchOpen(false);
-    router.push(q ? `/services?q=${encodeURIComponent(q)}` : "/services");
-  };
+  const renderDesktopMenu = () => (
+    <ul className="navigation clearfix">
+      {NAV_ITEMS.map((item) => {
+        const active = isActive(item);
+        const cls = [item.children ? "dropdown" : "", active ? "current" : ""]
+          .filter(Boolean)
+          .join(" ");
+        return (
+          <li key={item.label} className={cls}>
+            <Link href={item.href}>{item.label}</Link>
+            {item.children && (
+              <ul>
+                {item.children.map((child) => (
+                  <li key={child.label}>
+                    <Link href={child.href}>{child.label}</Link>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </li>
+        );
+      })}
+    </ul>
+  );
 
   return (
     <header
-      className={`main-header header-style-one header-1 tt-header-drawer-only${
-        isSticky ? " fixed-header" : ""
-      }${pathname === "/" ? " tt-header-over-hero" : ""}`}
+      className={`main-header header-style-one header-1${isSticky ? " fixed-header" : ""}${
+        pathname === "/" ? " tt-header-over-hero" : ""
+      }`}
     >
-      {/* Header Lower — Minimalist Bar (Logo Left, Actions + Side Menu Drawer Toggle Right) */}
+      {/* Header Lower */}
       <div className="header-lower">
         <div className="main-box">
           <div className="nav-outer">
@@ -137,21 +141,14 @@ export default function Header() {
                   />
                 </Link>
               </div>
+              <nav className="nav main-menu">{renderDesktopMenu()}</nav>
             </div>
 
             <div className="outer-box">
               <div className="ui-btn-outer">
                 <div className="ui-btn-search">
                   <ThemeToggle />
-                  <button
-                    type="button"
-                    className="ui-btn search-btn main-header__search search-toggler d-none d-lg-block"
-                    aria-label="Search"
-                    onClick={() => setSearchOpen(true)}
-                  >
-                    <i className="fa-regular fa-magnifying-glass" />
-                  </button>
-                  <Link href="/quote" className="header-btn d-none d-md-inline-flex">
+                  <Link href="/quote" className="header-btn d-none d-xl-inline-flex">
                     Request a Consultation
                   </Link>
                 </div>
@@ -179,10 +176,10 @@ export default function Header() {
         </div>
       </div>
 
-      {/* Side Navigation Drawer (Opens on Desktop & Mobile via Right-Side Icon) */}
+      {/* Side Navigation Drawer */}
       <div className="mobile-menu tt-side-drawer">
         <div className="menu-backdrop" onClick={() => setMobileOpen(false)} />
-        <nav className="menu-box" aria-label="Primary Navigation">
+        <nav className="menu-box" aria-label="Primary Navigation" data-lenis-prevent>
           <div className="upper-box">
             <div className="nav-logo">
               <Link href="/" onClick={() => setMobileOpen(false)}>
@@ -309,38 +306,7 @@ export default function Header() {
         </nav>
       </div>
 
-      {/* Header Search */}
-      <div className="search-popup">
-        <span className="search-back-drop" onClick={() => setSearchOpen(false)} />
-        <button
-          type="button"
-          className="close-search"
-          aria-label="Close search"
-          onClick={() => setSearchOpen(false)}
-        >
-          <span className="fa fa-times" />
-        </button>
-
-        <div className="search-inner">
-          <form onSubmit={handleSearchSubmit}>
-            <div className="form-group">
-              <input
-                type="search"
-                name="q"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search services, mortgage, IT, products..."
-                required
-              />
-              <button type="submit" aria-label="Submit search">
-                <i className="fa fa-search" />
-              </button>
-            </div>
-          </form>
-        </div>
-      </div>
-
-      {/* Minimalist Sticky Header (Logo Left, Actions + Side Menu Drawer Toggle Right) */}
+      {/* Seamless Scroll-Merge Sticky Header */}
       <div className={`sticky-header${isSticky ? " fixed-header animated slideInDown" : ""}`}>
         <div className="large-container">
           <div className="inner-container">
@@ -353,17 +319,17 @@ export default function Header() {
               </Link>
             </div>
 
+            <div className="nav-outer">
+              <nav className="main-menu">
+                <div className="navbar-collapse show collapse clearfix">
+                  {renderDesktopMenu()}
+                </div>
+              </nav>
+            </div>
+
             <div className="tt-sticky-actions">
               <ThemeToggle extraClass="tt-theme-toggle--sticky" />
-              <button
-                type="button"
-                className="tt-sticky-search-btn d-none d-md-inline-flex"
-                aria-label="Search"
-                onClick={() => setSearchOpen(true)}
-              >
-                <i className="fa-regular fa-magnifying-glass" />
-              </button>
-              <Link href="/quote" className="tt-sticky-cta-btn d-none d-lg-inline-flex">
+              <Link href="/quote" className="tt-sticky-cta-btn d-none d-xl-inline-flex">
                 Request a Consultation
               </Link>
               <div

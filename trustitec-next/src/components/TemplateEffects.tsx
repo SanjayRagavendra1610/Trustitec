@@ -1,7 +1,9 @@
 "use client";
 
+import Lenis from "lenis";
 import { usePathname } from "next/navigation";
-import { useEffect, useLayoutEffect } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
+import { emitLenisScroll } from "@/lib/lenisBus";
 
 declare global {
   interface Window {
@@ -9,6 +11,7 @@ declare global {
     ScrollTrigger?: any;
     SplitText?: any;
     Swiper?: any;
+    __lenis?: Lenis | null;
   }
 }
 
@@ -17,15 +20,139 @@ const useIsomorphicLayoutEffect =
 
 export default function TemplateEffects() {
   const pathname = usePathname();
+  const lenisRef = useRef<Lenis | null>(null);
 
-  // Scroll-to-top button visibility & smooth hash anchor sync on SPA navigation
+  // 1. Official Lenis Smooth Scroll Engine (SINGLE rAF loop, zero <html> style mutations, 60-120fps)
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const emitNativeState = () => {
+      const scroll = window.scrollY || 0;
+      const limit = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      emitLenisScroll({
+        scroll,
+        limit,
+        velocity: 0,
+        progress: Math.min(1, Math.max(0, scroll / limit)),
+        direction: 0,
+      });
+    };
+
+    if (prefersReduced) {
+      emitNativeState();
+      window.addEventListener("scroll", emitNativeState, { passive: true });
+      window.addEventListener("resize", emitNativeState, { passive: true });
+      return () => {
+        window.removeEventListener("scroll", emitNativeState);
+        window.removeEventListener("resize", emitNativeState);
+      };
+    }
+
+    const lenis = new Lenis({
+      lerp: 0.1,
+      smoothWheel: true,
+      wheelMultiplier: 0.95,
+      touchMultiplier: 1.35,
+      syncTouch: false,
+      autoResize: true,
+      prevent: (node) =>
+        Boolean(
+          node.closest?.(
+            "[data-lenis-prevent], .tt-drawer-panel, .tt-drawer-body, .mobile-menu .menu-box, .tt-admin-root"
+          )
+        ),
+    });
+
+    lenisRef.current = lenis;
+    window.__lenis = lenis;
+    document.documentElement.classList.add("lenis", "lenis-smooth");
+
+    let rafId = 0;
+
+    lenis.on(
+      "scroll",
+      (e: {
+        scroll: number;
+        limit: number;
+        velocity: number;
+        progress: number;
+        direction: number;
+      }) => {
+        emitLenisScroll({
+          scroll: e.scroll || 0,
+          limit: e.limit || 1,
+          velocity: e.velocity || 0,
+          progress: e.progress || 0,
+          direction: e.direction || 0,
+        });
+        if (window.ScrollTrigger) {
+          window.ScrollTrigger.update();
+        }
+      }
+    );
+
+    const rafLoop = (time: number) => {
+      lenis.raf(time);
+      rafId = window.requestAnimationFrame(rafLoop);
+    };
+    rafId = window.requestAnimationFrame(rafLoop);
+
+    // Emit initial geometry once mounted
+    emitNativeState();
+
+    // Pause Lenis cleanly whenever mobile menu or slide-over drawer locks body overflow
+    const bodyObserver = new MutationObserver(() => {
+      const locked =
+        document.body.classList.contains("mobile-menu-visible") ||
+        document.body.style.overflow === "hidden";
+      if (locked) lenis.stop();
+      else lenis.start();
+    });
+    bodyObserver.observe(document.body, {
+      attributes: true,
+      attributeFilter: ["class", "style"],
+    });
+
+    // Smooth Lenis scrolling for same-page #hash links
+    const onAnchorClick = (ev: MouseEvent) => {
+      const target = ev.target as HTMLElement | null;
+      const anchor = target?.closest('a[href^="#"]') as HTMLAnchorElement | null;
+      if (!anchor) return;
+      const hash = anchor.getAttribute("href");
+      if (!hash || hash === "#") return;
+      const dest = document.getElementById(decodeURIComponent(hash.slice(1)));
+      if (!dest) return;
+      ev.preventDefault();
+      lenis.scrollTo(dest, { offset: -96, duration: 1.25 });
+    };
+    document.addEventListener("click", onAnchorClick);
+
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      bodyObserver.disconnect();
+      document.removeEventListener("click", onAnchorClick);
+      document.documentElement.classList.remove("lenis", "lenis-smooth");
+      lenis.destroy();
+      lenisRef.current = null;
+      window.__lenis = null;
+    };
+  }, []);
+
+  // 2. Scroll-to-top button visibility, route scroll reset & smooth hash sync via Lenis
   useEffect(() => {
     const scrollBtn = document.querySelector(".scroll-to-top") as HTMLElement | null;
-    const onScroll = () => {
+    let btnVisible = false;
+    const updateBtn = (y: number) => {
       if (!scrollBtn) return;
-      scrollBtn.style.display = window.scrollY >= 240 ? "block" : "none";
+      const next = y >= 240;
+      if (next !== btnVisible) {
+        btnVisible = next;
+        scrollBtn.style.display = next ? "block" : "none";
+      }
     };
-    onScroll();
+    updateBtn(window.scrollY);
+    const onScroll = () => updateBtn(window.scrollY);
     window.addEventListener("scroll", onScroll, { passive: true });
 
     let hashTimer: number | null = null;
@@ -34,10 +161,24 @@ export default function TemplateEffects() {
       hashTimer = window.setTimeout(() => {
         const el = document.getElementById(targetId);
         if (el) {
-          const top = el.getBoundingClientRect().top + window.scrollY - 100;
-          window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+          if (lenisRef.current) {
+            lenisRef.current.scrollTo(el, { offset: -100, duration: 1.2 });
+          } else {
+            const top = el.getBoundingClientRect().top + window.scrollY - 100;
+            window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+          }
         }
-      }, 140);
+      }, 150);
+    } else if (lenisRef.current && (!window.location.hash || window.location.hash.length <= 1)) {
+      lenisRef.current.scrollTo(0, { immediate: true });
+      lenisRef.current.resize();
+      emitLenisScroll({
+        scroll: 0,
+        limit: Math.max(1, document.documentElement.scrollHeight - window.innerHeight),
+        velocity: 0,
+        progress: 0,
+        direction: 0,
+      });
     }
 
     return () => {
@@ -46,7 +187,7 @@ export default function TemplateEffects() {
     };
   }, [pathname]);
 
-  // GSAP, ScrollTrigger, SplitText, Counters, Tilt, Cursor & Swiper re-initialization on route change
+  // 3. GSAP + ScrollTrigger + Lenis.dev Choreography re-initialization on route change
   useIsomorphicLayoutEffect(() => {
     let cancelled = false;
     let retryTimer: number | null = null;
@@ -61,7 +202,7 @@ export default function TemplateEffects() {
       const SplitText = window.SplitText;
 
       if (!gsap || !ScrollTrigger) {
-        retryTimer = window.setTimeout(initEffects, 120);
+        retryTimer = window.setTimeout(initEffects, 100);
         return;
       }
 
@@ -78,30 +219,108 @@ export default function TemplateEffects() {
       ScrollTrigger.getAll().forEach((st: any) => st.kill(true));
 
       ctx = gsap.context(() => {
-        // 1. Hero .sec-title-1 char animation (preserve word boundaries so words never split mid-word)
-        const heroTitle = document.querySelector(".sec-title-1");
-        if (heroTitle && SplitText) {
-          try {
-            const splitHero = new SplitText(heroTitle, {
-              type: "words,chars",
-              wordsClass: "tt-hero-word",
-            });
-            gsap.from(splitHero.chars, {
-              rotate: 16,
-              ease: "back.out(1.4)",
-              opacity: 0,
-              duration: 1.2,
-              stagger: 0.04,
-            });
+        // A. Home Hero — Lenis-style Kinetic Masked Reveal + Multi-Depth Scroll Parallax + Looping Scroll Cue
+        const heroSection = document.querySelector<HTMLElement>("section.hero-2.tt-hero-fullbleed");
+        if (heroSection) {
+          // Inject lenis.dev-style bottom-left looping vertical hairline "SCROLL TO EXPLORE"
+          if (!heroSection.querySelector(".tt-hero-scroll-hint")) {
+            const cue = document.createElement("div");
+            cue.className = "tt-hero-scroll-hint d-none d-lg-flex";
+            cue.setAttribute("aria-hidden", "true");
+            cue.innerHTML =
+              '<span class="tt-hero-scroll-line"><i></i></span><span class="tt-hero-scroll-label">SCROLL<br/>TO EXPLORE</span>';
+            heroSection.appendChild(cue);
             cleanups.push(() => {
               try {
-                splitHero.revert();
+                cue.remove();
               } catch {}
             });
-          } catch {}
+          }
+
+          const heroTitle = heroSection.querySelector<HTMLElement>(".sec-title-1");
+          if (heroTitle && SplitText) {
+            try {
+              const splitHero = new SplitText(heroTitle, {
+                type: "words,chars",
+                wordsClass: "tt-hero-word",
+              });
+              gsap.from(splitHero.chars, {
+                yPercent: 85,
+                rotateX: -35,
+                opacity: 0,
+                duration: 1.05,
+                stagger: 0.024,
+                ease: "power4.out",
+              });
+              cleanups.push(() => {
+                try {
+                  splitHero.revert();
+                } catch {}
+              });
+            } catch {}
+          }
+
+          const heroIntro = heroSection.querySelector<HTMLElement>(".tt-hero-intro");
+          const heroMetric = heroSection.querySelector<HTMLElement>(".tt-hero-metric-card");
+          const heroBg = heroSection.querySelector<HTMLElement>(".tt-hero-bg-media");
+          const heroContent = heroSection.querySelector<HTMLElement>(".hero-content");
+          const heroHint = heroSection.querySelector<HTMLElement>(".tt-hero-scroll-hint");
+
+          if (heroIntro) {
+            gsap.from(heroIntro.children, {
+              y: 28,
+              opacity: 0,
+              duration: 0.9,
+              stagger: 0.09,
+              delay: 0.22,
+              ease: "power3.out",
+              clearProps: "transform",
+            });
+          }
+          if (heroMetric) {
+            gsap.from(heroMetric, {
+              y: 44,
+              opacity: 0,
+              scale: 0.94,
+              duration: 1.0,
+              delay: 0.35,
+              ease: "power3.out",
+            });
+          }
+
+          // Lightweight GPU-only scroll parallax on Hero text/hint (never scale playing <video> layer!)
+          const heroMM = gsap.matchMedia();
+          heroMM.add("(min-width: 992px)", () => {
+            if (heroContent) {
+              gsap.to(heroContent, {
+                y: -36,
+                opacity: 0.45,
+                ease: "none",
+                scrollTrigger: {
+                  trigger: heroSection,
+                  start: "top top",
+                  end: "bottom top",
+                  scrub: true,
+                },
+              });
+            }
+            if (heroHint) {
+              gsap.to(heroHint, {
+                opacity: 0,
+                y: 14,
+                ease: "none",
+                scrollTrigger: {
+                  trigger: heroSection,
+                  start: "top top",
+                  end: "35% top",
+                  scrub: true,
+                },
+              });
+            }
+          });
         }
 
-        // 2. Hero .tilt_scale mouse parallax
+        // B. Hero / Card .tilt_scale 3D mouse parallax
         document.querySelectorAll<HTMLElement>(".tilt_scale").forEach((el) => {
           const onMove = (e: MouseEvent) => {
             const rect = el.getBoundingClientRect();
@@ -126,46 +345,108 @@ export default function TemplateEffects() {
           });
         });
 
-        // 3. Split-text reveal animations
-        document.querySelectorAll<HTMLElement>(".split-text").forEach((el) => {
-          if (!SplitText) return;
-          try {
-            const sp = new SplitText(el, {
-              type: "lines,words,chars",
-              linesClass: "split-line",
-            });
-            gsap.set(el, { perspective: 400 });
-            const fromX = el.classList.contains("split-in-right")
-              ? 40
-              : el.classList.contains("split-in-left")
-              ? -40
-              : 0;
+        // C. Lenis.dev Masked Kinetic Line-Up Typography for Section Titles
+        const headingTargets = document.querySelectorAll<HTMLElement>(
+          ".split-text, .tt-branches-title, .tt-lenis-showcase-title"
+        );
+        headingTargets.forEach((el) => {
+          if (SplitText) {
+            try {
+              const sp = new SplitText(el, {
+                type: "lines,words",
+                linesClass: "tt-lenis-line",
+              });
+              gsap.fromTo(
+                sp.words,
+                { yPercent: 108, opacity: 0 },
+                {
+                  yPercent: 0,
+                  opacity: 1,
+                  duration: 0.85,
+                  stagger: 0.032,
+                  ease: "power4.out",
+                  scrollTrigger: {
+                    trigger: el,
+                    start: "top 88%",
+                    once: true,
+                  },
+                }
+              );
+              cleanups.push(() => {
+                try {
+                  sp.revert();
+                } catch {}
+              });
+              return;
+            } catch {}
+          }
+          gsap.fromTo(
+            el,
+            { y: 34, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.8,
+              ease: "power3.out",
+              scrollTrigger: { trigger: el, start: "top 88%", once: true },
+            }
+          );
+        });
+
+        // D. Lenis Staggered Architectural Reveals across Cards, Metrics, Founders & Branches
+        const staggerGroups = [
+          { parent: ".tt-proof-grid", items: ".tt-proof-item" },
+          { parent: ".tt-branches-grid", items: ".tt-branch-card" },
+          { parent: ".tt-channel-grid", items: ".tt-channel-tile" },
+          { parent: ".tt-founders-grid", items: ".tt-founder-card" },
+        ];
+        staggerGroups.forEach(({ parent, items }) => {
+          document.querySelectorAll<HTMLElement>(parent).forEach((container) => {
+            const children = container.querySelectorAll<HTMLElement>(items);
+            if (!children.length) return;
             gsap.fromTo(
-              sp.chars,
-              { opacity: 0, x: fromX },
+              children,
+              { y: 44, opacity: 0, scale: 0.96 },
               {
+                y: 0,
                 opacity: 1,
-                x: 0,
-                duration: 0.45,
-                stagger: 0.015,
-                ease: "power2.out",
+                scale: 1,
+                duration: 0.82,
+                stagger: 0.08,
+                ease: "power3.out",
+                clearProps: "transform",
                 scrollTrigger: {
-                  trigger: el,
-                  start: "top 90%",
+                  trigger: container,
+                  start: "top 86%",
                   once: true,
                 },
               }
             );
-            cleanups.push(() => {
-              try {
-                sp.revert();
-              } catch {}
-            });
-          } catch {}
+          });
         });
 
-        // 4. Inner Page-Title Sticky Fly-Through Scroll Zoom & Interactive Depth
-        // Uses native CSS position: sticky inside .tt-pt-pin-wrap (NO GSAP pin-spacer DOM re-parenting!)
+        // Individual Service Portfolio cards & standard .tt-card smooth Lenis glides
+        document.querySelectorAll<HTMLElement>(".service-block-two").forEach((card, idx) => {
+          gsap.fromTo(
+            card,
+            { y: 48, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.85,
+              delay: (idx % 3) * 0.06,
+              ease: "power3.out",
+              clearProps: "transform",
+              scrollTrigger: {
+                trigger: card,
+                start: "top 90%",
+                once: true,
+              },
+            }
+          );
+        });
+
+        // E. Inner Page-Title Sticky Fly-Through Scroll Zoom & Interactive Depth
         const pageTitleWrap = document.querySelector(".tt-pt-pin-wrap") as HTMLElement | null;
         const pageTitleSection = document.querySelector("section.page-title") as HTMLElement | null;
         if (pageTitleSection) {
@@ -204,12 +485,7 @@ export default function TemplateEffects() {
           const introTl = gsap.timeline({ defaults: { ease: "power3.out" } });
           if (bgLayer) introTl.fromTo(bgLayer, { opacity: 0.35 }, { opacity: 1, duration: 0.9 }, 0);
           if (frameLayer) {
-            introTl.fromTo(
-              frameLayer,
-              { opacity: 0, scale: 0.92 },
-              { opacity: 1, scale: 1, duration: 0.95 },
-              0.05
-            );
+            introTl.fromTo(frameLayer, { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.95 }, 0.05);
           }
           if (ringLayer && ringInner) {
             introTl.fromTo([ringLayer, ringInner], { opacity: 0 }, { opacity: 1, duration: 1.0 }, 0.08);
@@ -237,7 +513,6 @@ export default function TemplateEffects() {
             introTl.fromTo(scrollCue, { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6 }, 0.45);
           }
 
-          // Interactive mouse-follow spotlight
           if (spotlightLayer && gridLayer) {
             const moveSpotX = gsap.quickTo(spotlightLayer, "x", { duration: 0.65, ease: "power3.out" });
             const moveSpotY = gsap.quickTo(spotlightLayer, "y", { duration: 0.65, ease: "power3.out" });
@@ -264,7 +539,7 @@ export default function TemplateEffects() {
                 trigger: triggerEl,
                 start: "top top",
                 end: "bottom 35%",
-                scrub: 0.75,
+                scrub: 0.6,
                 invalidateOnRefresh: true,
               },
             });
@@ -301,7 +576,7 @@ export default function TemplateEffects() {
           });
         }
 
-        // 5. Milestones Stacking Cards (.tp-panel-pin on /about)
+        // F. Milestones Stacking Cards (.tp-panel-pin on /about)
         if (document.querySelector(".tp-panel-pin")) {
           const prw = gsap.matchMedia();
           prw.add("(min-width: 992px)", () => {
@@ -357,7 +632,7 @@ export default function TemplateEffects() {
           });
         }
 
-        // 6. Scroll-driven horizontal helpers
+        // G. Scroll-driven horizontal helpers, rotating shapes & scrubbed image unveil
         document.querySelectorAll<HTMLElement>(".left-to-right-ani").forEach((el) => {
           gsap.fromTo(
             el,
@@ -365,7 +640,7 @@ export default function TemplateEffects() {
             {
               x: 0,
               duration: 1.4,
-              scrollTrigger: { trigger: el, start: "top 85%", end: "bottom 20%", scrub: 1.5 },
+              scrollTrigger: { trigger: el, start: "top 85%", end: "bottom 20%", scrub: 1.2 },
             }
           );
         });
@@ -379,7 +654,7 @@ export default function TemplateEffects() {
           });
         });
 
-        // 7. Count-up numbers (.count-text)
+        // H. Count-up numbers (.count-text)
         document.querySelectorAll<HTMLElement>(".count-text").forEach((el) => {
           const stopVal = parseFloat(el.getAttribute("data-stop") || el.textContent || "0");
           if (Number.isNaN(stopVal)) return;
@@ -395,30 +670,82 @@ export default function TemplateEffects() {
           });
         });
 
-        // 8. Custom cursor dot
+        // I. Lenis-Style Hollow Ring + Center Dot Magnetic Cursor & Magnetic CTA Pull
         const cursorDot = document.getElementById("cursorDot");
+        const cursorRing = document.getElementById("cursorRing");
         const cursorOuter = document.getElementById("cursor-outer");
         if (cursorDot && cursorOuter && window.matchMedia("(pointer: fine)").matches) {
-          gsap.set(cursorDot, { xPercent: -50, yPercent: -50, width: 14, height: 14, opacity: 1 });
-          const moveX = gsap.quickTo(cursorDot, "x", { duration: 0.2, ease: "power3.out" });
-          const moveY = gsap.quickTo(cursorDot, "y", { duration: 0.2, ease: "power3.out" });
+          gsap.set(cursorDot, { xPercent: -50, yPercent: -50, width: 7, height: 7, opacity: 1 });
+          if (cursorRing) {
+            gsap.set(cursorRing, { xPercent: -50, yPercent: -50, opacity: 0.9 });
+          }
 
+          const moveDotX = gsap.quickTo(cursorDot, "x", { duration: 0.12, ease: "power3.out" });
+          const moveDotY = gsap.quickTo(cursorDot, "y", { duration: 0.12, ease: "power3.out" });
+          const moveRingX = cursorRing
+            ? gsap.quickTo(cursorRing, "x", { duration: 0.34, ease: "power3.out" })
+            : null;
+          const moveRingY = cursorRing
+            ? gsap.quickTo(cursorRing, "y", { duration: 0.34, ease: "power3.out" })
+            : null;
+
+          const interactiveSelector =
+            "a, button, [role='button'], .tt-branch-card, .tt-lenis-card, .tt-vcard, .tt-channel-tile";
+
+          let cursorVisible = false;
+          let lastHoverState = false;
           const onMouseMove = (e: MouseEvent) => {
-            gsap.to(cursorOuter, { duration: 0.2, autoAlpha: 1 });
-            moveX(e.clientX);
-            moveY(e.clientY);
+            if (!cursorVisible) {
+              cursorVisible = true;
+              gsap.to(cursorOuter, { duration: 0.2, autoAlpha: 1, overwrite: "auto" });
+            }
+            moveDotX(e.clientX);
+            moveDotY(e.clientY);
+            if (moveRingX && moveRingY) {
+              moveRingX(e.clientX);
+              moveRingY(e.clientY);
+            }
+            const target = e.target as HTMLElement | null;
+            const isHoveringInteractive = Boolean(target?.closest(interactiveSelector));
+            if (cursorRing && isHoveringInteractive !== lastHoverState) {
+              lastHoverState = isHoveringInteractive;
+              cursorRing.classList.toggle("is-hovering", isHoveringInteractive);
+            }
           };
-          const onDocLeave = () => gsap.to(cursorOuter, { duration: 0.25, autoAlpha: 0 });
+          const onDocLeave = () => {
+            cursorVisible = false;
+            gsap.to(cursorOuter, { duration: 0.25, autoAlpha: 0, overwrite: "auto" });
+          };
           document.addEventListener("mousemove", onMouseMove);
           document.addEventListener("mouseleave", onDocLeave);
           cleanups.push(() => {
             document.removeEventListener("mousemove", onMouseMove);
             document.removeEventListener("mouseleave", onDocLeave);
           });
+
+          // Subtle Magnetic Hover Pull on primary CTAs (like lenis.dev buttons)
+          const magnetSelectors = ".header-btn, .tt-sticky-cta-btn, .tt-btn-outline, .lets-talk-section .arrow-icon";
+          document.querySelectorAll<HTMLElement>(magnetSelectors).forEach((btn) => {
+            const onBtnMove = (e: MouseEvent) => {
+              const r = btn.getBoundingClientRect();
+              const dx = (e.clientX - (r.left + r.width / 2)) * 0.18;
+              const dy = (e.clientY - (r.top + r.height / 2)) * 0.22;
+              gsap.to(btn, { x: dx, y: dy, duration: 0.35, ease: "power2.out" });
+            };
+            const onBtnLeave = () => {
+              gsap.to(btn, { x: 0, y: 0, duration: 0.55, ease: "elastic.out(1, 0.5)" });
+            };
+            btn.addEventListener("mousemove", onBtnMove);
+            btn.addEventListener("mouseleave", onBtnLeave);
+            cleanups.push(() => {
+              btn.removeEventListener("mousemove", onBtnMove);
+              btn.removeEventListener("mouseleave", onBtnLeave);
+            });
+          });
         }
       });
 
-      // 9. Swiper for Testimonials slider
+      // J. Swiper for Testimonials slider
       if (window.Swiper) {
         document.querySelectorAll<HTMLElement>(".testimonial-slider-two").forEach((el) => {
           const instance = new window.Swiper(el, {

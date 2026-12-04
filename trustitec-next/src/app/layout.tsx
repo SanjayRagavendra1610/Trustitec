@@ -153,7 +153,7 @@ export default function RootLayout({
         <link href="/css/bootstrap.min.css" rel="stylesheet" />
         <link href="/css/style.css" rel="stylesheet" />
         <link href="/css/responsive.css" rel="stylesheet" />
-        <link href="/css/trustitec-duotone.css?v=41" rel="stylesheet" />
+        <link href="/css/trustitec-duotone.css?v=50" rel="stylesheet" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}

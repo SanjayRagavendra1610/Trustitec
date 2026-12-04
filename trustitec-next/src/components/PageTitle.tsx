@@ -29,16 +29,28 @@ export default function PageTitle({
   useEffect(() => {
     const video = videoRef.current;
     if (!isVideo || !video) return;
-    video.muted = true;
-    video.defaultMuted = true;
-    video.playsInline = true;
-    video.loop = true;
-    const playPromise = video.play();
-    if (playPromise && typeof playPromise.catch === "function") {
-      playPromise.catch(() => {
-        // Autoplay restricted (e.g. Low Power Mode) — fallback poster stays crisp
-      });
-    }
+    const tryPlay = () => {
+      video.muted = true;
+      video.defaultMuted = true;
+      video.playsInline = true;
+      video.loop = true;
+      const playPromise = video.play();
+      if (playPromise && typeof playPromise.catch === "function") {
+        playPromise.catch(() => {});
+      }
+    };
+    tryPlay();
+
+    if (typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry?.isIntersecting) tryPlay();
+        else video.pause();
+      },
+      { rootMargin: "120px 0px" }
+    );
+    io.observe(video);
+    return () => io.disconnect();
   }, [isVideo, bannerBg]);
 
   return (
@@ -56,7 +68,6 @@ export default function PageTitle({
               ref={videoRef}
               className="tt-pt-bg-video"
               src={bannerBg}
-              poster="/images/background/page-title.jpg"
               autoPlay
               muted
               loop
